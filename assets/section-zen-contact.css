@@ -1,0 +1,461 @@
+/* ==========================================================================
+   Endless Zen — Unique Luxury Editorial Contact Us Page (Borderless Atelier)
+   ========================================================================== */
+
+.zen-contact {
+  --zc-max-width: 1520px;
+  --zc-bg: #ffffff;
+  --zc-panel-bg: #faf7f9;
+  --zc-text: #1c2430;
+  --zc-muted: rgba(28, 36, 48, 0.68);
+  --zc-accent: #b43372;
+  --zc-accent-rgb: 180, 51, 114;
+  --zc-secondary: #bad9ee;
+  --zc-secondary-rgb: 186, 217, 238;
+
+  background-color: var(--zc-bg);
+  color: var(--zc-text);
+}
+
+/* Minimalist Airy Editorial Header (No Heavy Box Strip) */
+.zen-contact__hero {
+  background: radial-gradient(
+      ellipse 70% 80% at 50% 0%,
+      rgba(var(--zc-secondary-rgb), 0.28),
+      transparent 70%
+    ),
+    var(--zc-bg);
+  padding: 6.8rem 2rem 3.2rem;
+  text-align: center;
+}
+
+@media screen and (min-width: 990px) {
+  .zen-contact__hero {
+    padding: 8.8rem 4rem 4.4rem;
+  }
+}
+
+.zen-contact__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-body-family);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--zc-accent);
+  margin: 0 0 1.4rem;
+}
+
+.zen-contact__eyebrow::before,
+.zen-contact__eyebrow::after {
+  content: '';
+  width: 2.8rem;
+  height: 1px;
+  background-color: var(--zc-accent);
+  opacity: 0.6;
+}
+
+.zen-contact__heading {
+  font-family: var(--font-heading-family);
+  font-size: clamp(3.6rem, 4.6vw, 5.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--zc-text);
+  margin: 0 auto 1.6rem;
+  max-width: 78rem;
+}
+
+.zen-contact__heading-accent {
+  color: var(--zc-accent);
+  font-style: italic;
+}
+
+.zen-contact__subtext {
+  font-size: 1.55rem;
+  line-height: 1.7;
+  color: var(--zc-muted);
+  margin: 0 auto;
+  max-width: 58rem;
+}
+
+/* Main Seamless Full-Width Architectural Split */
+.zen-contact__container {
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.zen-contact__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  align-items: stretch;
+  background-color: #ffffff;
+  border-top: 1px solid rgba(var(--zc-secondary-rgb), 0.45);
+}
+
+@media screen and (min-width: 990px) {
+  .zen-contact__grid {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+}
+
+/* Left Column: Rich Brand Signature Berry Canvas (#B43372 + #BAD9EE Glow) */
+.zen-contact__info-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--zc-accent);
+  background-image: radial-gradient(
+      circle at 100% 0%,
+      rgba(var(--zc-secondary-rgb), 0.32) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 0% 100%,
+      rgba(20, 10, 22, 0.28) 0%,
+      transparent 60%
+    );
+  color: #ffffff;
+  border: none;
+  padding: 4.8rem 3.6rem;
+  overflow: hidden;
+}
+
+@media screen and (min-width: 990px) {
+  .zen-contact__info-panel {
+    padding: 6rem 5rem;
+  }
+}
+
+/* Subtle Architectural Ring Accent inside Brand Panel */
+.zen-contact__info-panel::after {
+  content: '';
+  position: absolute;
+  right: -9rem;
+  bottom: -9rem;
+  width: 26rem;
+  height: 26rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  pointer-events: none;
+}
+
+.zen-contact__panel-title {
+  font-family: var(--font-heading-family);
+  font-size: 3rem;
+  font-weight: 500;
+  line-height: 1.18;
+  color: #ffffff;
+  margin: 0 0 1.2rem;
+}
+
+.zen-contact__panel-desc {
+  font-size: 1.45rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0 0 4rem;
+}
+
+.zen-contact__info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2.8rem;
+  margin-bottom: 4rem;
+}
+
+.zen-contact__info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.8rem;
+}
+
+.zen-contact__info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border: none;
+  color: var(--zc-secondary);
+}
+
+.zen-contact__info-icon svg {
+  width: 1.9rem;
+  height: 1.9rem;
+}
+
+.zen-contact__info-label {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--zc-secondary);
+  margin-bottom: 0.4rem;
+}
+
+.zen-contact__info-value {
+  font-size: 1.5rem;
+  line-height: 1.65;
+  color: #ffffff;
+}
+
+.zen-contact__info-value p {
+  margin: 0;
+}
+
+.zen-contact__info-value a {
+  color: #ffffff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  transition: border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.zen-contact__info-value a:hover {
+  border-color: #ffffff;
+  opacity: 0.9;
+}
+
+.zen-contact__social-wrap {
+  position: relative;
+  z-index: 1;
+  padding-top: 2.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.zen-contact__social-heading {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0 0 1.4rem;
+}
+
+.zen-contact .zen-contact__social-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: flex-start;
+  margin: 0;
+}
+
+.zen-contact .list-social__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  padding: 0;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: none;
+  color: #ffffff;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.zen-contact .list-social__link:hover {
+  background-color: var(--zc-secondary);
+  color: #1c2430;
+  transform: translateY(-2px);
+}
+
+.zen-contact .list-social__link .icon {
+  width: 1.6rem;
+  height: 1.6rem;
+}
+
+/* Right Column: Borderless Minimalist Atelier Form with Underline Inputs */
+.zen-contact__form-card {
+  background-color: #ffffff;
+  border: none;
+  padding: 4.4rem 2.8rem;
+}
+
+@media screen and (min-width: 990px) {
+  .zen-contact__form-card {
+    padding: 6rem 6.8rem;
+  }
+}
+
+.zen-contact__form-title {
+  font-family: var(--font-heading-family);
+  font-size: 3.2rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--zc-text);
+  margin: 0 0 0.8rem;
+}
+
+.zen-contact__form-subtext {
+  font-size: 1.45rem;
+  line-height: 1.65;
+  color: var(--zc-muted);
+  margin: 0 0 4rem;
+}
+
+.zen-contact__form-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.8rem;
+  margin-bottom: 3rem;
+}
+
+@media screen and (min-width: 750px) {
+  .zen-contact__form-row--2col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.6rem;
+  }
+}
+
+/* Minimalist Bottom-Line-Only Field with Animated Focus Glide */
+.zen-contact__field {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.zen-contact__field::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background-color: var(--zc-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.zen-contact__field:focus-within::after {
+  transform: scaleX(1);
+}
+
+.zen-contact__label {
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zc-muted);
+  transition: color 0.25s ease;
+}
+
+.zen-contact__field:focus-within .zen-contact__label {
+  color: var(--zc-accent);
+}
+
+.zen-contact__label span {
+  color: var(--zc-accent);
+}
+
+.zen-contact__input,
+.zen-contact__textarea {
+  width: 100%;
+  font-family: var(--font-body-family);
+  font-size: 1.55rem;
+  color: var(--zc-text);
+  background-color: transparent;
+  border: none;
+  border-bottom: 1px solid rgba(28, 36, 48, 0.11);
+  border-radius: 0;
+  padding: 1rem 0;
+  outline: none !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+  transition: border-color 0.25s ease;
+}
+
+.zen-contact__input {
+  height: 4.4rem;
+}
+
+.zen-contact__textarea {
+  min-height: 11rem;
+  resize: vertical;
+  line-height: 1.65;
+}
+
+.zen-contact__input::placeholder,
+.zen-contact__textarea::placeholder {
+  color: rgba(28, 36, 48, 0.34);
+}
+
+.zen-contact__input:focus,
+.zen-contact__textarea:focus {
+  border-bottom-color: transparent;
+}
+
+.zen-contact__submit.button {
+  min-width: 24rem;
+  min-height: 5.2rem;
+  padding: 0 4.4rem;
+  margin-top: 1.2rem;
+  border-radius: 0;
+  background-color: var(--zc-accent);
+  color: #ffffff;
+  border: none !important;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Status Messages */
+.zen-contact__status {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.6rem 2rem;
+  margin-bottom: 2.8rem;
+  font-size: 1.45rem;
+  line-height: 1.5;
+}
+
+.zen-contact__status--success {
+  background-color: rgba(var(--zc-secondary-rgb), 0.3);
+  border-left: 2px solid var(--zc-accent);
+  color: var(--zc-text);
+}
+
+.zen-contact__status--error {
+  background-color: rgba(var(--zc-accent-rgb), 0.08);
+  border-left: 2px solid var(--zc-accent);
+  color: var(--zc-accent);
+}
+
+.zen-contact__status .svg-wrapper {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+
+@media screen and (max-width: 749px) {
+  .zen-contact__info-panel,
+  .zen-contact__form-card {
+    padding: 3.6rem 2.2rem;
+  }
+
+  .zen-contact__panel-title,
+  .zen-contact__form-title {
+    font-size: 2.5rem;
+  }
+
+  .zen-contact__submit.button {
+    width: 100%;
+  }
+}

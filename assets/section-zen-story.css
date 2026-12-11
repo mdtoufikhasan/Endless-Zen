@@ -1,0 +1,302 @@
+/* ==========================================================================
+   Endless Zen — Section 4: Our Story / The Endless Zen Ritual (1520px)
+   ========================================================================== */
+
+.zen-story {
+  --zs-max-width: 1520px;
+  --zs-bg: #ffffff;
+  --zs-text: #1c2430;
+  --zs-muted: rgba(28, 36, 48, 0.72);
+  --zs-accent: #b43372;
+  --zs-accent-rgb: 180, 51, 114;
+  --zs-secondary: #bad9ee;
+  --zs-secondary-rgb: 186, 217, 238;
+
+  background-color: var(--zs-bg);
+  color: var(--zs-text);
+}
+
+.zen-story__container {
+  max-width: var(--zs-max-width);
+  margin: 0 auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media screen and (min-width: 990px) {
+  .zen-story__container {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+.zen-story__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+@media screen and (min-width: 990px) {
+  .zen-story__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 7.2rem;
+  }
+
+  .zen-story__grid--image-right .zen-story__media-col {
+    order: 2;
+  }
+
+  .zen-story__grid--image-right .zen-story__content-col {
+    order: 1;
+  }
+}
+
+/* Full-Width Edge-to-Edge 50/50 Split Mode */
+.zen-story--full-bleed {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.zen-story--full-bleed .zen-story__container {
+  max-width: 100%;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.zen-story--full-bleed .zen-story__grid {
+  gap: 0;
+  align-items: stretch;
+}
+
+@media screen and (min-width: 990px) {
+  .zen-story--full-bleed .zen-story__grid {
+    grid-template-columns: 1fr 1fr;
+    min-height: 62rem;
+  }
+}
+
+.zen-story--full-bleed .zen-story__media-col {
+  display: flex;
+}
+
+.zen-story--full-bleed .zen-story__media-wrap {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+
+.zen-story--full-bleed .zen-story__media-wrap::after {
+  display: none;
+}
+
+.zen-story--full-bleed .zen-story__media-frame {
+  height: 100%;
+  min-height: 36rem;
+  aspect-ratio: auto;
+}
+
+@media screen and (min-width: 990px) {
+  .zen-story--full-bleed .zen-story__media-frame {
+    min-height: 100%;
+  }
+}
+
+.zen-story--full-bleed .zen-story__caption-badge {
+  left: 2.8rem;
+  bottom: 2.8rem;
+}
+
+.zen-story--full-bleed .zen-story__content-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4.8rem 2.4rem;
+}
+
+@media screen and (min-width: 990px) {
+  .zen-story--full-bleed .zen-story__content-col {
+    padding: 7.2rem clamp(4.8rem, 6.5vw, 10rem);
+    max-width: 72rem;
+  }
+}
+
+/* Media Column with Architectural Brand Frame */
+.zen-story__media-wrap {
+  position: relative;
+  padding: 0 1.4rem 1.4rem 0;
+}
+
+.zen-story__media-wrap::after {
+  content: '';
+  position: absolute;
+  top: 1.4rem;
+  left: 1.4rem;
+  right: 0;
+  bottom: 0;
+  border: 1px solid rgba(var(--zs-secondary-rgb), 0.9);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.zen-story__media-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #faf7f9;
+}
+
+.zen-story__media-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zen-story__media-wrap:hover .zen-story__media-frame img {
+  transform: scale(1.035);
+}
+
+.zen-story__caption-badge {
+  position: absolute;
+  left: 2rem;
+  bottom: 3.4rem;
+  z-index: 2;
+  background-color: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-left: 2px solid var(--zs-accent);
+  padding: 1.1rem 1.8rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--zs-text);
+  box-shadow: 0 10px 28px -12px rgba(28, 36, 48, 0.18);
+}
+
+/* Content Column */
+.zen-story__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-body-family);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--zs-accent);
+  margin: 0 0 1.4rem;
+}
+
+.zen-story__eyebrow::before {
+  content: '';
+  width: 2.8rem;
+  height: 1px;
+  background-color: var(--zs-accent);
+}
+
+.zen-story__heading {
+  font-family: var(--font-heading-family);
+  font-size: clamp(3.2rem, 3.8vw, 4.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--zs-text);
+  margin: 0 0 2.2rem;
+}
+
+.zen-story__heading-accent {
+  display: block;
+  color: var(--zs-accent);
+  font-style: italic;
+}
+
+.zen-story__body {
+  font-size: 1.55rem;
+  line-height: 1.8;
+  color: var(--zs-muted);
+  margin-bottom: 3rem;
+}
+
+.zen-story__body p {
+  margin: 0 0 1.4rem;
+}
+
+.zen-story__body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Editorial Pillars / Highlights Row */
+.zen-story__highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  padding: 2.4rem 0;
+  margin-bottom: 3.2rem;
+  border-top: 1px solid rgba(var(--zs-secondary-rgb), 0.75);
+  border-bottom: 1px solid rgba(var(--zs-secondary-rgb), 0.75);
+}
+
+.zen-story__highlight-val {
+  display: block;
+  font-family: var(--font-heading-family);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  color: var(--zs-accent);
+  margin-bottom: 0.5rem;
+}
+
+.zen-story__highlight-label {
+  display: block;
+  font-size: 1.25rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: var(--zs-muted);
+}
+
+/* CTA Button */
+.zen-story__cta.button {
+  min-height: 5rem;
+  padding: 0 3.6rem;
+  border-radius: 0;
+  background-color: var(--zs-accent);
+  color: #ffffff;
+  border: none;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media screen and (max-width: 749px) {
+  .zen-story__media-wrap {
+    padding: 0 1rem 1rem 0;
+  }
+
+  .zen-story__media-wrap::after {
+    top: 1rem;
+    left: 1rem;
+  }
+
+  .zen-story__caption-badge {
+    left: 1.2rem;
+    bottom: 2.2rem;
+    padding: 0.8rem 1.4rem;
+    font-size: 1.05rem;
+  }
+
+  .zen-story__highlights {
+    gap: 1.2rem;
+  }
+
+  .zen-story__highlight-val {
+    font-size: 2.1rem;
+  }
+
+  .zen-story__highlight-label {
+    font-size: 1.15rem;
+  }
+}

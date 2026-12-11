@@ -1,0 +1,1099 @@
+<link rel="stylesheet" href="{{ 'component-list-menu.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component-search.css' | asset_url }}" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ 'component-menu-drawer.css' | asset_url }}" media="print" onload="this.media='all'">
+{{ 'section-header-zen.css' | asset_url | stylesheet_tag }}
+{{ 'section-search-zen.css' | asset_url | stylesheet_tag }}
+<link
+  rel="stylesheet"
+  href="{{ 'component-cart-notification.css' | asset_url }}"
+  media="print"
+  onload="this.media='all'"
+>
+
+{%- if settings.predictive_search_enabled -%}
+  <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- endif -%}
+
+{%- if section.settings.menu_type_desktop == 'mega' -%}
+  <link rel="stylesheet" href="{{ 'component-mega-menu.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- endif -%}
+
+<style>
+  header-drawer {
+    justify-self: start;
+    margin-left: -1.2rem;
+  }
+
+  {%- if section.settings.sticky_header_type == 'reduce-logo-size' -%}
+    .scrolled-past-header .header__heading-logo-wrapper {
+      width: 75%;
+    }
+  {%- endif -%}
+
+  {%- if section.settings.menu_type_desktop != "drawer" -%}
+    @media screen and (min-width: 990px) {
+      header-drawer {
+        display: none;
+      }
+    }
+  {%- endif -%}
+
+  .menu-drawer-container {
+    display: flex;
+  }
+
+  .list-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .list-menu--inline {
+    display: inline-flex;
+    flex-wrap: wrap;
+  }
+
+  summary.list-menu__item {
+    padding-right: 2.7rem;
+  }
+
+  .list-menu__item {
+    display: flex;
+    align-items: center;
+    line-height: calc(1 + 0.3 / var(--font-body-scale));
+  }
+
+  .list-menu__item--link {
+    text-decoration: none;
+    padding-bottom: 1rem;
+    padding-top: 1rem;
+    line-height: calc(1 + 0.8 / var(--font-body-scale));
+  }
+
+  @media screen and (min-width: 750px) {
+    .list-menu__item--link {
+      padding-bottom: 0.5rem;
+      padding-top: 0.5rem;
+    }
+  }
+
+  shopify-account.header__icon {
+    --shopify-account-font-heading: var(--font-heading-family);
+    --shopify-account-font-heading-weight: var(--font-heading-weight);
+    --shopify-account-font-body: var(--font-body-family);
+    --shopify-account-font-body-weight: var(--font-body-weight);
+    --shopify-account-radius-base: var(--popup-corner-radius);
+    --shopify-account-radius-button: var(--buttons-radius);
+    --shopify-account-radius-button-small: var(--buttons-radius);
+    --shopify-account-radius-input: var(--inputs-radius);
+    --shopify-account-color-background: rgb(var(--color-background));
+    --shopify-account-color-text: rgb(var(--color-foreground));
+    --shopify-account-color-accent: rgb(var(--color-button));
+    --shopify-account-color-accent-text: rgb(var(--color-button-text));
+    --shopify-account-dialog-position-top: var(--account-dialog-top, var(--header-height, 0px));
+  }
+
+  shopify-account.header__icon:not(:defined) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 4.4rem;
+    height: 4.4rem;
+  }
+</style>
+
+{%- style -%}
+  .header {
+    padding: {{ section.settings.padding_top | times: 0.5 | round: 0 }}px 3rem {{ section.settings.padding_bottom | times: 0.5 | round: 0 }}px 3rem;
+  }
+
+  .section-header {
+    position: sticky; /* This is for fixing a Safari z-index issue. PR #2147 */
+    margin-bottom: {{ section.settings.margin_bottom | times: 0.75 | round: 0 }}px;
+  }
+
+  {%- if section.settings.transparent_on_home and request.page_type == 'index' -%}
+    .section-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 4;
+    }
+  {%- endif -%}
+
+  .header--zen .header__heading-logo-wrapper {
+    width: {{ section.settings.header_logo_width_mobile | default: 64 }}px;
+  }
+
+  @media screen and (min-width: 990px) {
+    .header--zen .header__heading-logo-wrapper {
+      width: {{ section.settings.header_logo_width | default: 76 }}px;
+    }
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-header {
+      margin-bottom: {{ section.settings.margin_bottom }}px;
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .header {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+<script src="{{ 'cart-notification.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  for block in section.blocks
+    if block.type == '@app'
+      assign has_app_block = true
+    endif
+  endfor
+-%}
+
+{% liquid
+  assign header_tag = 'div'
+
+  if section.settings.sticky_header_type != 'none'
+    assign header_tag = 'sticky-header'
+  endif
+
+  assign is_transparent_home = false
+  if section.settings.transparent_on_home and request.page_type == 'index'
+    assign is_transparent_home = true
+  endif
+
+  assign resolved_logo = section.settings.custom_logo
+  if resolved_logo == blank
+    assign resolved_logo = settings.logo
+  endif
+  if resolved_logo == blank
+    assign resolved_logo = shop.brand.logo
+  endif
+  if resolved_logo == blank
+    assign resolved_logo = shop.brand.square_logo
+  endif
+
+  assign zen_logo_width = section.settings.header_logo_width | default: settings.logo_width | default: 120
+  assign zen_logo_width_mobile = section.settings.header_logo_width_mobile | default: 96
+
+  assign brand_primary_bg = shop.brand.colors.primary[0].background
+  assign brand_primary_fg = shop.brand.colors.primary[0].foreground
+  assign brand_secondary_bg = shop.brand.colors.secondary[0].background
+
+  if section.settings.use_brand_colors and brand_primary_bg != blank
+    assign zen_accent = brand_primary_bg
+    assign zen_accent_text = brand_primary_fg | default: section.settings.brand_accent_text_color
+  else
+    assign zen_accent = section.settings.brand_accent_color | default: '#B43372'
+    assign zen_accent_text = section.settings.brand_accent_text_color | default: '#FFFFFF'
+  endif
+
+  if section.settings.use_brand_colors and brand_secondary_bg != blank
+    assign zen_secondary = brand_secondary_bg
+  else
+    assign zen_secondary = section.settings.brand_secondary_color | default: '#BAD9EE'
+  endif
+
+  assign zen_cta_bg = section.settings.cta_bg_color
+  if zen_cta_bg == blank or zen_cta_bg == 'rgba(0,0,0,0)'
+    assign zen_cta_bg = zen_accent
+  endif
+
+  assign zen_cta_text = section.settings.cta_text_color
+  if zen_cta_text == blank or zen_cta_text == 'rgba(0,0,0,0)'
+    assign zen_cta_text = zen_accent_text
+  endif
+
+  assign glass_opacity_decimal = section.settings.glass_opacity | default: 84 | divided_by: 100.0
+  assign glass_opacity_scrolled = glass_opacity_decimal | plus: 0.1
+  if glass_opacity_scrolled > 1.0
+    assign glass_opacity_scrolled = 1.0
+  endif
+  assign hover_pill_decimal = section.settings.hover_pill_opacity | default: 36 | divided_by: 100.0
+  assign nav_tracking_em = section.settings.nav_letter_spacing | default: 4 | divided_by: 100.0
+%}
+
+<{{ header_tag }}
+  {% if header_tag == 'sticky-header' %}
+    data-sticky-type="{{ section.settings.sticky_header_type }}"
+  {% endif %}
+  {% if is_transparent_home %}
+    data-transparent-home="true"
+  {% endif %}
+  style="
+    --zen-logo-width-desktop: {{ zen_logo_width }}px;
+    --zen-logo-width-mobile: {{ zen_logo_width_mobile }}px;
+    --zen-header-blur: {{ section.settings.glass_blur | default: 18 }}px;
+    --zen-glass-opacity: {{ glass_opacity_decimal }};
+    --zen-glass-opacity-scrolled: {{ glass_opacity_scrolled }};
+    --zen-header-radius: {{ section.settings.border_radius | default: 16 }}px;
+    --zen-hover-pill-opacity: {{ hover_pill_decimal }};
+    --zen-nav-size: {{ section.settings.nav_font_size | default: 14 }}px;
+    --zen-nav-tracking: {{ nav_tracking_em }}em;
+    --zen-accent: {{ zen_accent }};
+    --zen-accent-text: {{ zen_accent_text }};
+    --zen-secondary: {{ zen_secondary }};
+    --zen-secondary-rgb: {{ zen_secondary | color_extract: 'red' }},{{ zen_secondary | color_extract: 'green' }},{{ zen_secondary | color_extract: 'blue' }};
+    --zen-cta-bg: {{ zen_cta_bg }};
+    --zen-cta-text: {{ zen_cta_text }};
+    --zen-cta-radius: {{ section.settings.cta_radius | default: 40 }}px;
+    {% if is_transparent_home %}--zen-transparent-text: {{ section.settings.transparent_text_color }};{% endif %}
+    {% if section.settings.custom_bg_color != blank and section.settings.custom_bg_color != 'rgba(0,0,0,0)' %}--zen-bg-rgb: {{ section.settings.custom_bg_color.red }},{{ section.settings.custom_bg_color.green }},{{ section.settings.custom_bg_color.blue }};{% endif %}
+    {% if section.settings.custom_text_color != blank and section.settings.custom_text_color != 'rgba(0,0,0,0)' %}--zen-text-rgb: {{ section.settings.custom_text_color.red }},{{ section.settings.custom_text_color.green }},{{ section.settings.custom_text_color.blue }};{% endif %}
+  "
+  class="header-wrapper header-wrapper--zen color-{{ section.settings.color_scheme }} gradient{% if section.settings.show_line_separator %} header-wrapper--border-bottom{% endif %}{% if section.settings.enable_glassmorphism %} header-wrapper--glass{% endif %}{% if section.settings.enable_scroll_shadow %} header-wrapper--scroll-shadow{% endif %}{% if section.settings.header_style == 'floating' %} header-wrapper--floating{% endif %}{% if is_transparent_home %} header-wrapper--transparent{% endif %}"
+>
+  {%- liquid
+    assign social_links = false
+    if settings.social_twitter_link != blank or settings.social_facebook_link != blank or settings.social_pinterest_link != blank or settings.social_instagram_link != blank or settings.social_youtube_link != blank or settings.social_vimeo_link != blank or settings.social_tiktok_link != blank or settings.social_tumblr_link != blank or settings.social_snapchat_link != blank
+      assign social_links = true
+    endif
+
+    assign country_selector = false
+    if section.settings.enable_country_selector and localization.available_countries.size > 1
+      assign country_selector = true
+    endif
+
+    assign language_selector = false
+    if section.settings.enable_language_selector and localization.available_languages.size > 1
+      assign language_selector = true
+    endif
+  -%}
+  <header class="header header--zen{% if section.settings.full_width_layout %} header--full-width{% endif %} header--hover-{{ section.settings.nav_hover_style | default: 'underline' }}{% if section.settings.nav_uppercase %} header--nav-uppercase{% endif %} header--{{ section.settings.logo_position }} header--mobile-{{ section.settings.mobile_logo_position }} page-width{% if section.settings.menu_type_desktop == 'drawer' %} drawer-menu{% endif %}{% if section.settings.menu != blank %} header--has-menu{% endif %}{% if has_app_block %} header--has-app{% endif %}{% if social_links %} header--has-social{% endif %}{% if shop.customer_accounts_enabled %} header--has-account{% endif %}{% if country_selector or language_selector %} header--has-localizations{% endif %}">
+    {%- liquid
+      assign render_search_left = false
+      if section.settings.logo_position == 'top-center' or section.settings.menu == blank or shop.customer_accounts_enabled
+        assign render_search_left = true
+      endif
+
+      if section.settings.menu != blank
+        render 'header-drawer', show_country_selector: country_selector, show_language_selector: language_selector, show_social_links: social_links
+      endif
+
+      if render_search_left
+        render 'header-search', input_id: 'Search-In-Modal-1'
+      endif
+    -%}
+
+    {%- if section.settings.logo_position != 'middle-center' -%}
+      {%- if request.page_type == 'index' -%}
+        <h1 class="header__heading">
+      {%- endif -%}
+      <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
+        {%- if resolved_logo != blank -%}
+          <div class="header__heading-logo-wrapper">
+            {%- assign logo_alt = resolved_logo.alt | default: shop.name | escape -%}
+            {%- assign logo_height = zen_logo_width | divided_by: resolved_logo.aspect_ratio -%}
+            {% capture sizes %}(max-width: {{ zen_logo_width | times: 2 }}px) 50vw, {{ zen_logo_width }}px{% endcapture %}
+            {% capture widths %}{{ zen_logo_width }}, {{ zen_logo_width | times: 1.5 | round }}, {{ zen_logo_width | times: 2 }}{% endcapture %}
+            {{
+              resolved_logo
+              | image_url: width: 600
+              | image_tag:
+                class: 'header__heading-logo motion-reduce',
+                widths: widths,
+                height: logo_height,
+                width: zen_logo_width,
+                alt: logo_alt,
+                sizes: sizes,
+                preload: true
+            }}
+          </div>
+        {%- else -%}
+          <div class="header__heading-logo-wrapper">
+            <img
+              src="{{ 'endless-zen-logo.png' | asset_url }}"
+              alt="{{ shop.name | escape }}"
+              width="{{ zen_logo_width }}"
+              height="{{ zen_logo_width | times: 0.644 | round }}"
+              class="header__heading-logo motion-reduce"
+              loading="eager"
+            >
+          </div>
+        {%- endif -%}
+      </a>
+      {%- if request.page_type == 'index' -%}
+        </h1>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- liquid
+      if section.settings.menu != blank
+        if section.settings.menu_type_desktop == 'dropdown'
+          render 'header-dropdown-menu'
+        elsif section.settings.menu_type_desktop != 'drawer'
+          render 'header-mega-menu'
+        endif
+      endif
+    %}
+
+    {%- if section.settings.logo_position == 'middle-center' -%}
+      {%- if request.page_type == 'index' -%}
+        <h1 class="header__heading">
+      {%- endif -%}
+      <a href="{{ routes.root_url }}" class="header__heading-link link link--text focus-inset">
+        {%- if resolved_logo != blank -%}
+          <div class="header__heading-logo-wrapper">
+            {%- assign logo_alt = resolved_logo.alt | default: shop.name | escape -%}
+            {%- assign logo_height = zen_logo_width | divided_by: resolved_logo.aspect_ratio -%}
+            {% capture sizes %}(min-width: 750px) {{ zen_logo_width }}px, {{ zen_logo_width_mobile }}px{% endcapture %}
+            {% capture widths %}{{ zen_logo_width }}, {{ zen_logo_width | times: 1.5 | round }}, {{ zen_logo_width | times: 2 }}{% endcapture %}
+            {{
+              resolved_logo
+              | image_url: width: 600
+              | image_tag:
+                class: 'header__heading-logo motion-reduce',
+                widths: widths,
+                height: logo_height,
+                width: zen_logo_width,
+                alt: logo_alt,
+                sizes: sizes,
+                preload: true
+            }}
+          </div>
+        {%- else -%}
+          <div class="header__heading-logo-wrapper">
+            <img
+              src="{{ 'endless-zen-logo.png' | asset_url }}"
+              alt="{{ shop.name | escape }}"
+              width="{{ zen_logo_width }}"
+              height="{{ zen_logo_width | times: 0.644 | round }}"
+              class="header__heading-logo motion-reduce"
+              loading="eager"
+            >
+          </div>
+        {%- endif -%}
+      </a>
+      {%- if request.page_type == 'index' -%}
+        </h1>
+      {%- endif -%}
+    {%- endif -%}
+
+    <div class="header__icons{% if section.settings.enable_country_selector or section.settings.enable_language_selector %} header__icons--localization header-localization{% endif %}">
+      <div class="desktop-localization-wrapper">
+        {%- if section.settings.enable_country_selector and localization.available_countries.size > 1 -%}
+          <localization-form class="small-hide medium-hide" data-prevent-hide>
+            {%- form 'localization', id: 'HeaderCountryForm', class: 'localization-form' -%}
+              <div>
+                <h2 class="visually-hidden" id="HeaderCountryLabel">{{ 'localization.country_label' | t }}</h2>
+                {%- render 'country-localization', localPosition: 'HeaderCountry' -%}
+              </div>
+            {%- endform -%}
+          </localization-form>
+        {% endif %}
+
+        {%- if section.settings.enable_language_selector and localization.available_languages.size > 1 -%}
+          <localization-form class="small-hide medium-hide" data-prevent-hide>
+            {%- form 'localization', id: 'HeaderLanguageForm', class: 'localization-form' -%}
+              <div>
+                <h2 class="visually-hidden" id="HeaderLanguageLabel">{{ 'localization.language_label' | t }}</h2>
+                {%- render 'language-localization', localPosition: 'HeaderLanguage' -%}
+              </div>
+            {%- endform -%}
+          </localization-form>
+        {%- endif -%}
+      </div>
+      {% render 'header-search', input_id: 'Search-In-Modal' %}
+
+      {%- if shop.customer_accounts_enabled -%}
+        <shopify-account
+          menu="{{ settings.customer_account_menu | default: 'customer-account-main-menu' }}"
+          class="header__icon header__icon--account link focus-inset"
+        >
+          <span slot="signed-out-avatar" class="svg-wrapper">{{ 'icon-account.svg' | inline_asset_content }}</span>
+          <span slot="signed-out-avatar" class="visually-hidden">{{ 'customer.log_in' | t }}</span>
+        </shopify-account>
+      {%- endif -%}
+
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when '@app' -%}
+            {% render block %}
+        {%- endcase -%}
+      {%- endfor -%}
+
+      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart link focus-inset" id="cart-icon-bubble">
+        {% if cart == empty %}
+          <span class="svg-wrapper">{{ 'icon-cart-empty.svg' | inline_asset_content }}</span>
+        {% else %}
+          <span class="svg-wrapper">{{ 'icon-cart.svg' | inline_asset_content }}</span>
+        {% endif %}
+        <span class="visually-hidden">{{ 'templates.cart.cart' | t }}</span>
+        {%- if cart != empty -%}
+          <div class="cart-count-bubble">
+            {%- if cart.item_count < 100 -%}
+              <span aria-hidden="true">{{ cart.item_count }}</span>
+            {%- endif -%}
+            <span class="visually-hidden">{{ 'sections.header.cart_count' | t: count: cart.item_count }}</span>
+          </div>
+        {%- endif -%}
+      </a>
+
+      {%- if section.settings.cta_label != blank -%}
+        <a
+          href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}"
+          class="zen-header__cta{% if section.settings.cta_style == 'outline' %} zen-header__cta--outline{% endif %} focus-inset"
+        >
+          <span>{{ section.settings.cta_label | escape }}</span>
+          {%- if section.settings.show_cta_arrow -%}
+            <span class="zen-header__cta-arrow" aria-hidden="true">
+              <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" width="14" height="14">
+                <path d="M3.333 8h9.334M8.667 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          {%- endif -%}
+        </a>
+      {%- endif -%}
+    </div>
+  </header>
+</{{ header_tag }}>
+
+{%- if settings.cart_type == 'notification' -%}
+  {%- render 'cart-notification',
+    color_scheme: section.settings.color_scheme,
+    desktop_menu_type: section.settings.menu_type_desktop
+  -%}
+{%- endif -%}
+
+{% javascript %}
+  class StickyHeader extends HTMLElement {
+    constructor() {
+      super();
+      this.setHeaderHeight = this.setHeaderHeight.bind(this);
+    }
+
+    connectedCallback() {
+      this.header = document.querySelector('.section-header');
+      this.mobileMediaQuery = window.matchMedia('(max-width: 990px)');
+      this.headerIsAlwaysSticky =
+        this.getAttribute('data-sticky-type') === 'always' ||
+        this.getAttribute('data-sticky-type') === 'reduce-logo-size';
+      this.headerBounds = {};
+
+      this.setHeaderHeight();
+
+      this.mobileMediaQuery.addEventListener('change', this.setHeaderHeight);
+
+      if (this.headerIsAlwaysSticky) {
+        this.header.classList.add('shopify-section-header-sticky');
+      }
+
+      if (this.getAttribute('data-transparent-home') === 'true') {
+        this.header.classList.add('section-header--transparent-home');
+      }
+
+      this.currentScrollTop = 0;
+      this.preventReveal = false;
+      this.predictiveSearches = this.querySelectorAll('predictive-search');
+
+      this.onScrollHandler = this.onScroll.bind(this);
+      this.hideHeaderOnScrollUp = () => (this.preventReveal = true);
+
+      this.addEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
+      window.addEventListener('scroll', this.onScrollHandler, false);
+
+      this.createObserver();
+    }
+
+    setHeaderHeight() {
+      document.documentElement.style.setProperty('--header-height', `${this.header.offsetHeight}px`);
+    }
+
+    disconnectedCallback() {
+      this.mobileMediaQuery.removeEventListener('change', this.setHeaderHeight);
+      this.removeEventListener('preventHeaderReveal', this.hideHeaderOnScrollUp);
+      window.removeEventListener('scroll', this.onScrollHandler);
+    }
+
+    createObserver() {
+      let observer = new IntersectionObserver((entries, observer) => {
+        this.headerBounds = entries[0].intersectionRect;
+        observer.disconnect();
+      });
+
+      observer.observe(this.header);
+    }
+
+    onScroll() {
+      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+      if (scrollTop > 16) {
+        this.header.classList.add('zen-header-scrolled');
+      } else {
+        this.header.classList.remove('zen-header-scrolled');
+      }
+
+      if ([...this.predictiveSearches].some((predictiveSearch) => predictiveSearch.isOpen)) return;
+
+      if (scrollTop > this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
+        this.header.classList.add('scrolled-past-header');
+        if (this.preventHide) return;
+        requestAnimationFrame(this.hide.bind(this));
+      } else if (scrollTop < this.currentScrollTop && scrollTop > this.headerBounds.bottom) {
+        this.header.classList.add('scrolled-past-header');
+        if (!this.preventReveal) {
+          requestAnimationFrame(this.reveal.bind(this));
+        } else {
+          window.clearTimeout(this.isScrolling);
+
+          this.isScrolling = setTimeout(() => {
+            this.preventReveal = false;
+          }, 66);
+
+          requestAnimationFrame(this.hide.bind(this));
+        }
+      } else if (scrollTop <= this.headerBounds.top) {
+        this.header.classList.remove('scrolled-past-header');
+        requestAnimationFrame(this.reset.bind(this));
+      }
+
+      this.currentScrollTop = scrollTop;
+    }
+
+    hide() {
+      if (this.headerIsAlwaysSticky) return;
+      this.header.classList.add('shopify-section-header-hidden', 'shopify-section-header-sticky');
+      this.closeMenuDisclosure();
+      this.closeSearchModal();
+    }
+
+    reveal() {
+      if (this.headerIsAlwaysSticky) return;
+      this.header.classList.add('shopify-section-header-sticky', 'animate');
+      this.header.classList.remove('shopify-section-header-hidden');
+    }
+
+    reset() {
+      if (this.headerIsAlwaysSticky) return;
+      this.header.classList.remove('shopify-section-header-hidden', 'shopify-section-header-sticky', 'animate');
+    }
+
+    closeMenuDisclosure() {
+      this.disclosures = this.disclosures || this.header.querySelectorAll('header-menu');
+      this.disclosures.forEach((disclosure) => disclosure.close());
+    }
+
+    closeSearchModal() {
+      this.searchModals = this.searchModals || this.header.querySelectorAll('details-modal');
+      this.searchModals.forEach((searchModal) => searchModal.close(false));
+    }
+  }
+
+  // The account `open` event is composed but does not bubble, so listen during capture.
+  // Anchor the dialog to the bottom of the account button itself. The header group can be
+  // much taller than the button's row (for example, a top-left logo pushes the menu to a
+  // second row), so anchoring to the section bottom drops the dialog too low.
+  document.addEventListener(
+    'open',
+    (event) => {
+      if (!(event.target instanceof HTMLElement) || !event.target.matches('shopify-account')) return;
+
+      const bottom = Math.max(0, Math.round(event.target.getBoundingClientRect().bottom));
+      event.target.style.setProperty('--account-dialog-top', `${bottom}px`);
+    },
+    true
+  );
+
+  customElements.define('sticky-header', StickyHeader);
+{% endjavascript %}
+
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "Organization",
+    "name": {{ shop.name | json }},
+    {% if resolved_logo != blank %}
+      "logo": {{ resolved_logo | image_url: width: 500 | prepend: "https:" | json }},
+    {% endif %}
+    "sameAs": [
+      {{ settings.social_twitter_link | json }},
+      {{ settings.social_facebook_link | json }},
+      {{ settings.social_pinterest_link | json }},
+      {{ settings.social_instagram_link | json }},
+      {{ settings.social_tiktok_link | json }},
+      {{ settings.social_tumblr_link | json }},
+      {{ settings.social_snapchat_link | json }},
+      {{ settings.social_youtube_link | json }},
+      {{ settings.social_vimeo_link | json }}
+    ],
+    "url": {{ request.origin | append: page.url | json }}
+  }
+</script>
+
+{%- if request.page_type == 'index' -%}
+  {% assign potential_action_target = request.origin | append: routes.search_url | append: '?q={search_term_string}' %}
+  <script type="application/ld+json">
+    {
+      "@context": "http://schema.org",
+      "@type": "WebSite",
+      "name": {{ shop.name | json }},
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {{ potential_action_target | json }},
+        "query-input": "required name=search_term_string"
+      },
+      "url": {{ request.origin | append: page.url | json }}
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "class": "section-header",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "select",
+      "id": "logo_position",
+      "options": [
+        {
+          "value": "top-left",
+          "label": "t:sections.header.settings.logo_position.options__2.label"
+        },
+        {
+          "value": "top-center",
+          "label": "t:sections.header.settings.logo_position.options__3.label"
+        },
+        {
+          "value": "middle-left",
+          "label": "t:sections.header.settings.logo_position.options__1.label"
+        },
+        {
+          "value": "middle-center",
+          "label": "t:sections.header.settings.logo_position.options__4.label"
+        }
+      ],
+      "default": "middle-center",
+      "label": "t:sections.header.settings.logo_position.label",
+      "info": "t:sections.header.settings.logo_help.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "custom_logo",
+      "label": "Header logo override",
+      "info": "Leave empty to automatically use your Shopify Store Brand Logo or Theme Settings logo."
+    },
+    {
+      "type": "range",
+      "id": "header_logo_width",
+      "min": 40,
+      "max": 260,
+      "step": 4,
+      "unit": "px",
+      "label": "Desktop logo width",
+      "default": 76
+    },
+    {
+      "type": "range",
+      "id": "header_logo_width_mobile",
+      "min": 40,
+      "max": 180,
+      "step": 4,
+      "unit": "px",
+      "label": "Mobile logo width",
+      "default": 64
+    },
+    {
+      "type": "select",
+      "id": "mobile_logo_position",
+      "options": [
+        {
+          "value": "center",
+          "label": "t:sections.header.settings.mobile_logo_position.options__1.label"
+        },
+        {
+          "value": "left",
+          "label": "t:sections.header.settings.mobile_logo_position.options__2.label"
+        }
+      ],
+      "default": "center",
+      "label": "t:sections.header.settings.mobile_logo_position.label"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "t:sections.header.settings.menu.label"
+    },
+    {
+      "type": "select",
+      "id": "menu_type_desktop",
+      "options": [
+        {
+          "value": "dropdown",
+          "label": "t:sections.header.settings.menu_type_desktop.options__1.label"
+        },
+        {
+          "value": "mega",
+          "label": "t:sections.header.settings.menu_type_desktop.options__2.label"
+        },
+        {
+          "value": "drawer",
+          "label": "t:sections.header.settings.menu_type_desktop.options__3.label"
+        }
+      ],
+      "default": "dropdown",
+      "label": "t:sections.header.settings.menu_type_desktop.label"
+    },
+    {
+      "type": "select",
+      "id": "sticky_header_type",
+      "options": [
+        {
+          "value": "none",
+          "label": "t:sections.header.settings.sticky_header_type.options__1.label"
+        },
+        {
+          "value": "on-scroll-up",
+          "label": "t:sections.header.settings.sticky_header_type.options__2.label"
+        },
+        {
+          "value": "always",
+          "label": "t:sections.header.settings.sticky_header_type.options__3.label"
+        },
+        {
+          "value": "reduce-logo-size",
+          "label": "t:sections.header.settings.sticky_header_type.options__4.label"
+        }
+      ],
+      "default": "on-scroll-up",
+      "label": "t:sections.header.settings.sticky_header_type.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_line_separator",
+      "default": true,
+      "label": "t:sections.header.settings.show_line_separator.label"
+    },
+    {
+      "type": "header",
+      "content": "Modern Zen Style"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width_layout",
+      "default": true,
+      "label": "Full-width edge-to-edge layout"
+    },
+    {
+      "type": "select",
+      "id": "header_style",
+      "options": [
+        {
+          "value": "full-width",
+          "label": "Full-width frosted bar"
+        },
+        {
+          "value": "floating",
+          "label": "Floating pill bar"
+        }
+      ],
+      "default": "full-width",
+      "label": "Header style"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_glassmorphism",
+      "default": true,
+      "label": "Enable frosted glass blur effect"
+    },
+    {
+      "type": "range",
+      "id": "glass_opacity",
+      "min": 50,
+      "max": 100,
+      "step": 2,
+      "unit": "%",
+      "label": "Glass background opacity",
+      "default": 84
+    },
+    {
+      "type": "range",
+      "id": "glass_blur",
+      "min": 0,
+      "max": 30,
+      "step": 2,
+      "unit": "px",
+      "label": "Glass blur strength",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "border_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Corner radius (floating bar & dropdowns)",
+      "default": 16
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_scroll_shadow",
+      "default": true,
+      "label": "Show soft shadow when scrolling"
+    },
+    {
+      "type": "checkbox",
+      "id": "transparent_on_home",
+      "default": true,
+      "label": "Transparent over homepage hero",
+      "info": "Overlays the first section on the homepage and transitions to frosted glass on scroll or hover."
+    },
+    {
+      "type": "color",
+      "id": "transparent_text_color",
+      "default": "#FFFFFF",
+      "label": "Transparent header text & icon color"
+    },
+    {
+      "type": "header",
+      "content": "Brand & Custom Colors"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_brand_colors",
+      "default": false,
+      "label": "Sync from Shopify Admin Brand Settings",
+      "info": "Turn on to pull colors automatically from Settings > Brand instead of the pickers below."
+    },
+    {
+      "type": "color",
+      "id": "brand_accent_color",
+      "default": "#B43372",
+      "label": "Primary brand color"
+    },
+    {
+      "type": "color",
+      "id": "brand_accent_text_color",
+      "default": "#FFFFFF",
+      "label": "Primary brand text color"
+    },
+    {
+      "type": "color",
+      "id": "brand_secondary_color",
+      "default": "#BAD9EE",
+      "label": "Secondary brand color (hover & border tint)"
+    },
+    {
+      "type": "color",
+      "id": "custom_bg_color",
+      "label": "Custom header background color",
+      "info": "Optional. Leave clear to use the selected Color Scheme background."
+    },
+    {
+      "type": "color",
+      "id": "custom_text_color",
+      "label": "Custom header text & icon color",
+      "info": "Optional. Leave clear to use the selected Color Scheme text color."
+    },
+    {
+      "type": "range",
+      "id": "hover_pill_opacity",
+      "min": 0,
+      "max": 60,
+      "step": 4,
+      "unit": "%",
+      "label": "Secondary brand hover tint opacity",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Navigation Styling"
+    },
+    {
+      "type": "select",
+      "id": "nav_hover_style",
+      "options": [
+        {
+          "value": "underline",
+          "label": "Animated brand underline"
+        },
+        {
+          "value": "pill",
+          "label": "Brand pill fill"
+        },
+        {
+          "value": "dot",
+          "label": "Minimal zen dot"
+        }
+      ],
+      "default": "underline",
+      "label": "Menu hover animation"
+    },
+    {
+      "type": "range",
+      "id": "nav_font_size",
+      "min": 12,
+      "max": 18,
+      "step": 1,
+      "unit": "px",
+      "label": "Menu font size",
+      "default": 14
+    },
+    {
+      "type": "range",
+      "id": "nav_letter_spacing",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "label": "Menu letter spacing (x0.01em)",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "nav_uppercase",
+      "default": false,
+      "label": "Uppercase menu links"
+    },
+    {
+      "type": "header",
+      "content": "Header Action Button (CTA)"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "info": "Leave blank to hide the header button."
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "select",
+      "id": "cta_style",
+      "options": [
+        {
+          "value": "solid",
+          "label": "Solid brand button"
+        },
+        {
+          "value": "outline",
+          "label": "Outline button"
+        }
+      ],
+      "default": "solid",
+      "label": "Button style"
+    },
+    {
+      "type": "range",
+      "id": "cta_radius",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "label": "Button corner radius",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "show_cta_arrow",
+      "default": true,
+      "label": "Show animated arrow icon"
+    },
+    {
+      "type": "color",
+      "id": "cta_bg_color",
+      "label": "Custom button color",
+      "info": "Optional. Leave clear to use your website Brand Color."
+    },
+    {
+      "type": "color",
+      "id": "cta_text_color",
+      "label": "Custom button text color",
+      "info": "Optional. Leave clear to use your website Brand Text Color."
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__1.content"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "menu_color_scheme",
+      "label": "t:sections.header.settings.menu_color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.header__utilities.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_country_selector",
+      "default": true,
+      "label": "t:sections.header.settings.enable_country_selector.label",
+      "info": "t:sections.header.settings.enable_country_selector.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_language_selector",
+      "default": true,
+      "label": "t:sections.header.settings.enable_language_selector.label",
+      "info": "t:sections.header.settings.enable_language_selector.info"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.header.settings.customer_account_menu.content"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.spacing"
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.header.settings.margin_bottom.label",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 36,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 20
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 36,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ]
+}
+{% endschema %}

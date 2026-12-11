@@ -1,0 +1,450 @@
+/* ==========================================================================
+   Endless Zen — Luxury Single Product Page & Related Products (1520px)
+   ========================================================================== */
+
+product-info {
+  --zp-max-width: 1520px;
+  --zp-text: #1c2430;
+  --zp-muted: rgba(28, 36, 48, 0.7);
+  --zp-accent: #b43372;
+  --zp-accent-rgb: 180, 51, 114;
+  --zp-secondary: #bad9ee;
+  --zp-secondary-rgb: 186, 217, 238;
+}
+
+product-info .page-width {
+  max-width: var(--zp-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media screen and (min-width: 990px) {
+  product-info .page-width {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+
+  product-info .product {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+    column-gap: 6.4rem !important;
+    row-gap: 3.2rem !important;
+    align-items: start;
+  }
+
+  product-info .product__media-wrapper,
+  product-info .product__info-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+  }
+
+  product-info .product__media-wrapper {
+    position: sticky;
+    top: calc(var(--header-height, 8rem) + 2.4rem);
+    align-self: start;
+    overflow: clip;
+  }
+
+  product-info .product__info-container {
+    max-width: 100% !important;
+  }
+}
+
+/* ==========================================================================
+   Product Media Gallery (Clean Editorial Frame + Thumbnail Strip)
+   ========================================================================== */
+product-info .product-media-container {
+  background-color: #faf7f9;
+  border: 1px solid rgba(var(--zp-secondary-rgb), 0.55) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+product-info .product__media-item .global-media-settings {
+  border-radius: 0 !important;
+  border: none !important;
+}
+
+product-info .thumbnail-list {
+  gap: 1.2rem;
+  margin-top: 1.4rem;
+}
+
+product-info .thumbnail-list__item .thumbnail {
+  border-radius: 0 !important;
+  border: 1px solid rgba(var(--zp-secondary-rgb), 0.65) !important;
+  box-shadow: none !important;
+  transition: border-color 0.25s ease, opacity 0.25s ease;
+  opacity: 0.72;
+}
+
+product-info .thumbnail-list__item .thumbnail:hover,
+product-info .thumbnail-list__item .thumbnail[aria-current] {
+  border-color: var(--zp-accent) !important;
+  box-shadow: 0 0 0 1px var(--zp-accent) !important;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Right Info Column: Typography, Price, Quantity, Buttons, Accordions
+   ========================================================================== */
+product-info .product__info-container > * + * {
+  margin-top: 1.8rem;
+}
+
+/* Vendor Eyebrow */
+product-info .product__text.caption-with-letter-spacing {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--zp-accent);
+  margin-bottom: 0.6rem;
+}
+
+product-info .product__text.caption-with-letter-spacing::before {
+  content: '';
+  width: 2.4rem;
+  height: 1px;
+  background-color: var(--zp-accent);
+}
+
+/* Sculptural Playfair Display Product Title */
+product-info .product__title {
+  margin-bottom: 0.8rem;
+}
+
+product-info .product__title h1,
+product-info .product__title .h1 {
+  font-family: var(--font-heading-family);
+  font-size: clamp(3.2rem, 3.6vw, 4.4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--zp-text);
+  margin: 0;
+}
+
+/* Price Block with Hairline Divider */
+product-info .price {
+  font-family: var(--font-body-family);
+  font-size: 2.1rem;
+  font-weight: 600;
+  color: var(--zp-accent);
+  letter-spacing: 0.02em;
+  padding-bottom: 1.8rem;
+  border-bottom: 1px solid rgba(var(--zp-secondary-rgb), 0.7);
+}
+
+product-info .price--on-sale .price-item--regular {
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: rgba(28, 36, 48, 0.45);
+}
+
+/* Variant Pills */
+product-info .product-form__input--pill input[type='radio'] + label {
+  border-radius: 0 !important;
+  border: 1px solid rgba(28, 36, 48, 0.2) !important;
+  padding: 1rem 2rem;
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+product-info .product-form__input--pill input[type='radio']:checked + label {
+  background-color: var(--zp-accent) !important;
+  border-color: var(--zp-accent) !important;
+  color: #ffffff !important;
+}
+
+/* Quantity Selector */
+product-info .quantity__label {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zp-muted);
+  margin-bottom: 0.8rem;
+}
+
+product-info .quantity {
+  border-radius: 0 !important;
+  border: 1px solid rgba(28, 36, 48, 0.2);
+  background-color: #ffffff;
+  min-height: 4.8rem;
+  width: 14.4rem;
+}
+
+product-info .quantity::before,
+product-info .quantity::after {
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Primary Add to Cart Button (Solid Brand #B43372 + Circular Hover Reveal) */
+product-info .product-form__buttons {
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+product-info .product-form__submit.button {
+  width: 100%;
+  min-height: 5.4rem;
+  border-radius: 0 !important;
+  background-color: var(--zp-accent) !important;
+  color: #ffffff !important;
+  border: none !important;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+
+product-info .product-form__submit.button::before,
+product-info .product-form__submit.button::after {
+  box-shadow: none !important;
+  border: none !important;
+}
+
+product-info .shopify-payment-button__button {
+  border-radius: 0 !important;
+  min-height: 5rem;
+}
+
+/* Trust Icons Row (icon-with-text block) */
+product-info .icon-with-text--horizontal {
+  background-color: #faf7f9;
+  border: 1px solid rgba(var(--zp-secondary-rgb), 0.65);
+  padding: 1.8rem 2rem;
+  margin: 2.4rem 0;
+  gap: 1.6rem;
+}
+
+product-info .icon-with-text--horizontal .icon-with-text__item {
+  gap: 0.8rem;
+}
+
+product-info .icon-with-text--horizontal svg {
+  color: var(--zp-accent);
+  fill: var(--zp-accent);
+  width: 2rem;
+  height: 2rem;
+}
+
+product-info .icon-with-text--horizontal .h4 {
+  font-family: var(--font-body-family);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--zp-text);
+  margin: 0;
+}
+
+/* Product Description */
+product-info .product__description {
+  font-size: 1.55rem;
+  line-height: 1.8;
+  color: var(--zp-muted);
+  padding-top: 0.8rem;
+}
+
+product-info .product__description strong {
+  color: var(--zp-text);
+  font-weight: 600;
+}
+
+/* Luxury Collapsible Accordions (Ingredients, How to Use, Shipping) */
+product-info .product__accordion.accordion {
+  border-top: 1px solid rgba(var(--zp-secondary-rgb), 0.75);
+  border-bottom: 1px solid rgba(var(--zp-secondary-rgb), 0.75);
+  margin-top: 0 !important;
+}
+
+product-info .product__accordion + .product__accordion {
+  border-top: none;
+}
+
+product-info .product__accordion summary {
+  padding: 1.8rem 0;
+  transition: color 0.2s ease;
+}
+
+product-info .product__accordion summary:hover {
+  color: var(--zp-accent);
+}
+
+product-info .product__accordion .accordion__title {
+  font-family: var(--font-heading-family);
+  font-size: 1.9rem;
+  font-weight: 500;
+  color: inherit;
+}
+
+product-info .product__accordion .accordion__content {
+  font-size: 1.45rem;
+  line-height: 1.75;
+  color: var(--zp-muted);
+  padding-bottom: 1.8rem;
+}
+
+/* Share Link */
+product-info .share-button__button {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--zp-muted);
+}
+
+product-info .share-button__button:hover {
+  color: var(--zp-accent);
+}
+
+/* ==========================================================================
+   Related Products ("You May Also Like") — 1520px Luxury Grid
+   ========================================================================== */
+.related-products.page-width {
+  max-width: 1520px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  border-top: 1px solid rgba(186, 217, 238, 0.55);
+}
+
+@media screen and (min-width: 990px) {
+  .related-products.page-width {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+.related-products__heading {
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.8rem, 3.2vw, 3.8rem);
+  font-weight: 500;
+  text-align: center;
+  color: #1c2430;
+  margin: 0 0 4rem;
+}
+
+.related-products .product-grid {
+  --grid-desktop-horizontal-spacing: 2.6rem;
+  --grid-desktop-vertical-spacing: 3.2rem;
+  align-items: stretch;
+}
+
+.related-products .grid__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.related-products .card-wrapper,
+.related-products .card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.related-products .card {
+  background-color: #ffffff;
+  border: 1px solid rgba(186, 217, 238, 0.65);
+  border-radius: 0;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.related-products .card-wrapper:hover .card {
+  transform: translateY(-5px);
+  border-color: rgba(180, 51, 114, 0.32);
+  box-shadow: 0 18px 40px -18px rgba(28, 36, 48, 0.14);
+}
+
+.related-products .card__inner {
+  position: relative;
+  width: 100% !important;
+  aspect-ratio: 4 / 5;
+  flex: 0 0 auto;
+  background-color: #faf7f9;
+  overflow: hidden;
+}
+
+.related-products .card__inner::before {
+  display: none !important;
+}
+
+.related-products .card__media,
+.related-products .card__media .media {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0;
+}
+
+.related-products .card__media .media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.related-products .card-wrapper:hover .card__media .media img {
+  transform: scale(1.05);
+}
+
+.related-products .card > .card__content {
+  padding: 1.8rem 2rem 2rem !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+}
+
+.related-products .card__heading {
+  font-family: var(--font-heading-family);
+  font-size: 1.85rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #1c2430;
+  margin-bottom: 0.6rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+
+.related-products .card__heading a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.related-products .card-wrapper:hover .card__heading a {
+  color: #b43372;
+  text-decoration: none;
+}
+
+.related-products .price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #b43372;
+}

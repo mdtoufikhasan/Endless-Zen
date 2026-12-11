@@ -1,0 +1,275 @@
+{{ 'section-zen-reviews.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.7 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign zr_bg = section.settings.bg_color | default: '#FFFFFF'
+  assign zr_card_bg = section.settings.card_bg_color | default: '#FDF1F7'
+  assign zr_text = section.settings.text_color | default: '#1C2430'
+  assign zr_accent = section.settings.accent_color | default: '#B43372'
+-%}
+
+<section
+  class="zen-reviews section-{{ section.id }}-padding"
+  style="
+    --zr-bg: {{ zr_bg }};
+    --zr-card-bg: {{ zr_card_bg }};
+    --zr-text: {{ zr_text }};
+    --zr-body: rgba({{ zr_text | color_extract: 'red' }}, {{ zr_text | color_extract: 'green' }}, {{ zr_text | color_extract: 'blue' }}, 0.78);
+    --zr-accent: {{ zr_accent }};
+    --zr-accent-rgb: {{ zr_accent | color_extract: 'red' }}, {{ zr_accent | color_extract: 'green' }}, {{ zr_accent | color_extract: 'blue' }};
+    --zr-card-radius: {{ section.settings.card_radius | default: 12 }}px;
+    --zr-speed: {{ section.settings.scroll_speed | default: 44 }}s;
+  "
+>
+  {%- if section.settings.eyebrow != blank or section.settings.heading != blank -%}
+    <div class="zen-reviews__header">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="zen-reviews__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="zen-reviews__heading inline-richtext">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="zen-reviews__marquee{% if section.settings.pause_on_hover %} zen-reviews__marquee--pause{% endif %}">
+      <div class="zen-reviews__track">
+        {%- for pass in (1..2) -%}
+          {%- for block in section.blocks -%}
+            <article
+              class="zen-reviews__card"
+              {% if pass == 1 %}
+                {{ block.shopify_attributes }}
+              {% else %}
+                aria-hidden="true"
+              {% endif %}
+            >
+              <div>
+                <span class="zen-reviews__quote-icon" aria-hidden="true">&ldquo;</span>
+                {%- if block.settings.quote != blank -%}
+                  <div class="zen-reviews__quote rte">{{ block.settings.quote }}</div>
+                {%- endif -%}
+              </div>
+
+              <div class="zen-reviews__card-footer">
+                {%- if block.settings.author != blank -%}
+                  <span class="zen-reviews__author">&mdash; {{ block.settings.author | escape }}</span>
+                {%- endif -%}
+
+                <div class="zen-reviews__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+                  {%- for i in (1..block.settings.rating) -%}
+                    <svg viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M10 1.5l2.58 5.23 5.77.84-4.18 4.07.99 5.75L10 14.67l-5.16 2.72.99-5.75L1.65 7.57l5.77-.84L10 1.5z"/>
+                    </svg>
+                  {%- endfor -%}
+                </div>
+              </div>
+            </article>
+          {%- endfor -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Zen Reviews",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 12,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "REAL RELIEF · REAL CALM",
+      "label": "Eyebrow label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Happy Customers",
+      "label": "Heading"
+    },
+    {
+      "type": "header",
+      "content": "Marquee Animation"
+    },
+    {
+      "type": "range",
+      "id": "scroll_speed",
+      "min": 20,
+      "max": 80,
+      "step": 4,
+      "unit": "s",
+      "label": "Scroll speed (lower is faster)",
+      "default": 44
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "default": true,
+      "label": "Pause scrolling on hover"
+    },
+    {
+      "type": "range",
+      "id": "card_radius",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "label": "Card corner radius",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "Brand Colors"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "default": "#FFFFFF",
+      "label": "Section background color"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "default": "#FDF1F7",
+      "label": "Review card background color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "default": "#1C2430",
+      "label": "Heading & text color"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "default": "#B43372",
+      "label": "Primary brand accent color"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review card",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "quote",
+          "default": "<p>The Rejuvenating Pain Balm melted away my shoulder tension within minutes. Pure, soothing, and absorbs cleanly with a calming natural aroma.</p>",
+          "label": "Review text"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "default": "SOPHIA",
+          "label": "Customer name"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5,
+          "label": "Star rating"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Zen Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "quote": "<p>I ordered the EZ Massage Oil and Rejuvenating Pain Balm after long weeks of back tension. Within minutes of applying, my shoulders felt completely relaxed. You can tell so much care goes into every small batch.</p>",
+            "author": "AMANDA",
+            "rating": 5
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "<p>The Rejuvenating Turmeric Pain Soap is now a daily staple in my shower routine. It leaves my skin feeling calm, hydrated, and refreshed without any harsh scent or dryness.</p>",
+            "author": "LALA",
+            "rating": 5
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "<p>I gifted the Endless Growth Hair Oil and Massage Oil to my sister for her birthday and she fell in love with both! The packaging felt thoughtful and the natural botanical blend smells heavenly.</p>",
+            "author": "RHODA",
+            "rating": 5
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "<p>After three weeks of using the Endless Growth Hair Oil, my scalp feels noticeably nourished and my hair has a healthy natural shine. Definitely coming back for the 8 oz Pain Balm next!</p>",
+            "author": "SOPHIA",
+            "rating": 5
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "quote": "<p>Pure, honest, and genuinely effective. The Rejuvenating Pain Balm eases my post-workout soreness faster than anything else I have tried, and I love that it is 100% natural.</p>",
+            "author": "MAYA",
+            "rating": 5
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

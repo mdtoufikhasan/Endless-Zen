@@ -1,0 +1,269 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "image_banner": {
+      "type": "image-banner",
+      "blocks": {
+        "heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Natural Relief,",
+            "heading_highlight": "Endless Calm",
+            "heading_highlight_color": "#B43372",
+            "heading_highlight_new_line": true,
+            "heading_size": "h0"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "Handcrafted massage oils, rejuvenating balms, and botanical body care made with pure natural ingredients.",
+            "text_style": "body"
+          }
+        },
+        "buttons": {
+          "type": "buttons",
+          "settings": {
+            "button_label_1": "Shop Collection",
+            "button_link_1": "shopify://collections/all",
+            "button_style_secondary_1": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading",
+        "text",
+        "buttons"
+      ],
+      "settings": {
+        "image_overlay_opacity": 0,
+        "image_height": "full-screen",
+        "desktop_content_position": "middle-left",
+        "show_text_box": false,
+        "image_behavior": "none",
+        "desktop_content_alignment": "left",
+        "color_scheme": "scheme-1",
+        "content_max_width": 460,
+        "mobile_content_alignment": "center",
+        "stack_images_on_mobile": false,
+        "show_text_below": false
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "container_max_width": 1520,
+        "eyebrow": "Curated Rituals",
+        "header_alignment": "center",
+        "card_radius": 0,
+        "brand_accent_color": "#B43372",
+        "brand_secondary_color": "#BAD9EE",
+        "title": "Featured Products",
+        "heading_size": "h1",
+        "description": "<p>Small-batch botanical remedies crafted for soothing muscle relief and everyday calm.</p>",
+        "show_description": false,
+        "description_style": "body",
+        "collection": "all",
+        "products_to_show": 12,
+        "columns_desktop": 4,
+        "color_scheme": "scheme-1",
+        "full_width": false,
+        "show_view_all": true,
+        "view_all_style": "solid",
+        "enable_desktop_slider": true,
+        "swipe_on_mobile": true,
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": false,
+        "quick_add": "standard",
+        "columns_mobile": "1",
+        "padding_top": 72,
+        "padding_bottom": 72
+      }
+    },
+    "zen_story": {
+      "type": "zen-story",
+      "blocks": {
+        "highlight_1": {
+          "type": "highlight",
+          "settings": {
+            "value": "100%",
+            "label": "Pure Botanicals"
+          }
+        },
+        "highlight_2": {
+          "type": "highlight",
+          "settings": {
+            "value": "Small",
+            "label": "Batch Handcrafted"
+          }
+        },
+        "highlight_3": {
+          "type": "highlight",
+          "settings": {
+            "value": "Zero",
+            "label": "Harsh Synthetics"
+          }
+        }
+      },
+      "block_order": [
+        "highlight_1",
+        "highlight_2",
+        "highlight_3"
+      ],
+      "settings": {
+        "image_position": "left",
+        "image_badge": "Handcrafted in Small Batches",
+        "eyebrow": "Our Philosophy",
+        "heading": "Crafted for Deep Relief,",
+        "heading_highlight": "Rooted in Nature",
+        "story_text": "<p>At Endless Zen, we believe everyday relief should feel like a restorative ritual. Each bottle of our EZ Massage Oil, jar of Rejuvenating Pain Balm, and bar of Turmeric Pain Soap is thoughtfully handcrafted using pure, plant-powered botanicals.</p><p>Free from harsh synthetics and fillers, our small-batch remedies are made to quiet tired muscles, nourish your skin and scalp, and bring calm back to your daily routine.</p>",
+        "cta_label": "Discover Our Story",
+        "cta_link": "/pages/about-us",
+        "full_width_split": true,
+        "container_max_width": 1520,
+        "bg_color": "#FFFFFF",
+        "text_color": "#1C2430",
+        "accent_color": "#B43372",
+        "secondary_color": "#BAD9EE",
+        "padding_top": 88,
+        "padding_bottom": 88
+      }
+    },
+    "zen_showcase": {
+      "type": "zen-showcase",
+      "blocks": {
+        "panel_1": {
+          "type": "panel",
+          "settings": {
+            "eyebrow": "ENDLESS ZEN",
+            "title": "MASSAGE OILS",
+            "button_label": "SHOP MASSAGE OIL",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "panel_2": {
+          "type": "panel",
+          "settings": {
+            "eyebrow": "ENDLESS ZEN",
+            "title": "PAIN BALMS",
+            "button_label": "SHOP PAIN BALMS",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        "panel_3": {
+          "type": "panel",
+          "settings": {
+            "eyebrow": "ENDLESS ZEN",
+            "title": "BOTANICAL CARE",
+            "button_label": "SHOP SOAP & HAIR OIL",
+            "button_link": "shopify://collections/all"
+          }
+        }
+      },
+      "block_order": [
+        "panel_1",
+        "panel_2",
+        "panel_3"
+      ],
+      "settings": {
+        "desktop_height": 660,
+        "mobile_height": 460,
+        "show_brand_mark": false,
+        "overlay_opacity": 36,
+        "accent_color": "#B43372",
+        "secondary_color": "#B43372",
+        "title_color": "#B43372",
+        "button_bg_color": "#FFFFFF",
+        "button_text_color": "#1C2430",
+        "button_hover_bg": "#B43372",
+        "button_hover_text": "#FFFFFF"
+      }
+    },
+    "zen_reviews": {
+      "type": "zen-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "quote": "<p>I ordered the EZ Massage Oil and Rejuvenating Pain Balm after long weeks of back tension. Within minutes of applying, my shoulders felt completely relaxed. You can tell so much care goes into every small batch.</p>",
+            "author": "AMANDA",
+            "rating": 5
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "quote": "<p>The Rejuvenating Turmeric Pain Soap is now a daily staple in my shower routine. It leaves my skin feeling calm, hydrated, and refreshed without any harsh scent or dryness.</p>",
+            "author": "LALA",
+            "rating": 5
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "quote": "<p>I gifted the Endless Growth Hair Oil and Massage Oil to my sister for her birthday and she fell in love with both! The packaging felt thoughtful and the natural botanical blend smells heavenly.</p>",
+            "author": "RHODA",
+            "rating": 5
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "quote": "<p>After three weeks of using the Endless Growth Hair Oil, my scalp feels noticeably nourished and my hair has a healthy natural shine. Definitely coming back for the 8 oz Pain Balm next!</p>",
+            "author": "SOPHIA",
+            "rating": 5
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "quote": "<p>Pure, honest, and genuinely effective. The Rejuvenating Pain Balm eases my post-workout soreness faster than anything else I have tried, and I love that it is 100% natural.</p>",
+            "author": "MAYA",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5"
+      ],
+      "settings": {
+        "eyebrow": "REAL RELIEF · REAL CALM",
+        "heading": "Happy Customers",
+        "scroll_speed": 44,
+        "pause_on_hover": true,
+        "card_radius": 12,
+        "bg_color": "#FFFFFF",
+        "card_bg_color": "#FDF1F7",
+        "text_color": "#1C2430",
+        "accent_color": "#B43372",
+        "padding_top": 80,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "image_banner",
+    "featured_collection",
+    "zen_showcase",
+    "zen_story",
+    "zen_reviews"
+  ]
+}

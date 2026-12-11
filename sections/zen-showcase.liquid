@@ -1,0 +1,307 @@
+{{ 'section-zen-showcase.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign zsc_accent = section.settings.accent_color | default: '#B43372'
+  assign zsc_secondary = section.settings.secondary_color | default: '#B43372'
+  assign zsc_title_color = section.settings.title_color | default: '#B43372'
+  assign zsc_overlay = section.settings.overlay_opacity | default: 36 | divided_by: 100.0
+  assign zsc_all_products = collections.all.products
+-%}
+
+<section
+  class="zen-showcase"
+  style="
+    --zsc-height-desktop: {{ section.settings.desktop_height | default: 660 }}px;
+    --zsc-height-mobile: {{ section.settings.mobile_height | default: 460 }}px;
+    --zsc-accent: {{ zsc_accent }};
+    --zsc-secondary: {{ zsc_secondary }};
+    --zsc-title-color: {{ zsc_title_color }};
+    --zsc-overlay-opacity: {{ zsc_overlay }};
+    --zsc-btn-bg: {{ section.settings.button_bg_color | default: '#FFFFFF' }};
+    --zsc-btn-text: {{ section.settings.button_text_color | default: '#1C2430' }};
+    --zsc-btn-hover-bg: {{ section.settings.button_hover_bg | default: '#B43372' }};
+    --zsc-btn-hover-text: {{ section.settings.button_hover_text | default: '#FFFFFF' }};
+  "
+>
+  <div class="zen-showcase__grid">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign panel_img = block.settings.image
+        if panel_img == blank and block.settings.product != blank
+          assign panel_img = block.settings.product.featured_image
+        endif
+        if panel_img == blank and zsc_all_products.size > 0
+          assign fallback_idx = forloop.index0
+          if fallback_idx == 0 and zsc_all_products.size > 1
+            assign fallback_idx = 1
+          elsif fallback_idx == 1 and zsc_all_products.size > 2
+            assign fallback_idx = 2
+          elsif fallback_idx == 2
+            assign fallback_idx = 0
+          endif
+          assign fallback_product = zsc_all_products[fallback_idx]
+          if fallback_product != blank and fallback_product.featured_image != blank
+            assign panel_img = fallback_product.featured_image
+          endif
+        endif
+
+        assign panel_link = block.settings.button_link
+        if panel_link == blank and block.settings.product != blank
+          assign panel_link = block.settings.product.url
+        endif
+        if panel_link == blank
+          assign panel_link = routes.all_products_collection_url
+        endif
+      -%}
+
+      <div
+        class="zen-showcase__panel{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+        {{ block.shopify_attributes }}
+      >
+        <div class="zen-showcase__media">
+          {%- if panel_img != blank -%}
+            {{
+              panel_img
+              | image_url: width: 1400
+              | image_tag:
+                widths: '400, 600, 900, 1200, 1400',
+                sizes: '(min-width: 990px) 34vw, 100vw',
+                loading: 'lazy',
+                alt: block.settings.title | default: shop.name
+            }}
+          {%- else -%}
+            <img
+              src="{{ 'endless-zen-hero.jpg' | asset_url }}"
+              alt="{{ block.settings.title | default: shop.name | escape }}"
+              width="1200"
+              height="900"
+              loading="lazy"
+            >
+          {%- endif -%}
+        </div>
+
+        <div class="zen-showcase__overlay" aria-hidden="true"></div>
+
+        <div class="zen-showcase__top">
+          {%- if section.settings.show_brand_mark -%}
+            <span class="zen-showcase__mark" aria-hidden="true">
+              {%- if section.settings.brand_mark_image != blank -%}
+                {{
+                  section.settings.brand_mark_image
+                  | image_url: width: 96
+                  | image_tag: width: 36, height: 36, loading: 'lazy', alt: ''
+                }}
+              {%- else -%}
+                <img
+                  src="{{ 'endless-zen-favicon.png' | asset_url }}"
+                  alt=""
+                  width="36"
+                  height="36"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </span>
+          {%- endif -%}
+          <div class="zen-showcase__titles{% unless section.settings.show_brand_mark %} zen-showcase__titles--centered{% endunless %}">
+            {%- if block.settings.eyebrow != blank -%}
+              <p class="zen-showcase__eyebrow">{{ block.settings.eyebrow | escape }}</p>
+            {%- endif -%}
+            {%- if block.settings.title != blank -%}
+              <h2 class="zen-showcase__title">{{ block.settings.title | escape }}</h2>
+            {%- endif -%}
+          </div>
+        </div>
+
+        {%- if block.settings.button_label != blank -%}
+          <div class="zen-showcase__bottom">
+            <a href="{{ panel_link }}" class="zen-showcase__cta button">
+              {{ block.settings.button_label | escape }}
+            </a>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Zen Showcase",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 3,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout & Height"
+    },
+    {
+      "type": "range",
+      "id": "desktop_height",
+      "min": 460,
+      "max": 860,
+      "step": 20,
+      "unit": "px",
+      "label": "Desktop panel height",
+      "default": 660
+    },
+    {
+      "type": "range",
+      "id": "mobile_height",
+      "min": 320,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "label": "Mobile panel height",
+      "default": 460
+    },
+    {
+      "type": "checkbox",
+      "id": "show_brand_mark",
+      "default": false,
+      "label": "Show Endless Zen lotus mark beside title"
+    },
+    {
+      "type": "image_picker",
+      "id": "brand_mark_image",
+      "label": "Custom brand mark icon (optional)",
+      "info": "Leave empty to use the default Endless Zen lotus icon."
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "min": 10,
+      "max": 70,
+      "step": 2,
+      "unit": "%",
+      "label": "Top & bottom overlay strength",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "Brand & Button Colors"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "default": "#B43372",
+      "label": "Primary brand accent color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "default": "#B43372",
+      "label": "Eyebrow color"
+    },
+    {
+      "type": "color",
+      "id": "title_color",
+      "default": "#B43372",
+      "label": "Panel title color"
+    },
+    {
+      "type": "color",
+      "id": "button_bg_color",
+      "default": "#FFFFFF",
+      "label": "Button background color"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "default": "#1C2430",
+      "label": "Button text color"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_bg",
+      "default": "#B43372",
+      "label": "Button hover fill color"
+    },
+    {
+      "type": "color",
+      "id": "button_hover_text",
+      "default": "#FFFFFF",
+      "label": "Button hover text color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "panel",
+      "name": "Showcase panel",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Background image",
+          "info": "Leave empty to use the selected product photo or default store product image."
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Linked product (optional)"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "default": "ENDLESS ZEN",
+          "label": "Small eyebrow text"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "default": "MASSAGE OILS",
+          "label": "Panel title"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "default": "SHOP MASSAGE OIL",
+          "label": "Button label"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "Button link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Zen Showcase",
+      "blocks": [
+        {
+          "type": "panel",
+          "settings": {
+            "eyebrow": "ENDLESS ZEN",
+            "title": "MASSAGE OILS",
+            "button_label": "SHOP MASSAGE OIL",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        {
+          "type": "panel",
+          "settings": {
+            "eyebrow": "ENDLESS ZEN",
+            "title": "PAIN BALMS",
+            "button_label": "SHOP PAIN BALMS",
+            "button_link": "shopify://collections/all"
+          }
+        },
+        {
+          "type": "panel",
+          "settings": {
+            "eyebrow": "ENDLESS ZEN",
+            "title": "BOTANICAL CARE",
+            "button_label": "SHOP SOAP & HAIR OIL",
+            "button_link": "shopify://collections/all"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

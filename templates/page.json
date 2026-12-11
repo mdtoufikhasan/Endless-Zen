@@ -1,0 +1,170 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "zen_about": {
+      "type": "zen-about",
+      "blocks": {
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "title": "100% Pure Botanicals",
+            "description": "<p>We source clean, plant-powered oils, organic turmeric, and nourishing herbal butters free from parabens, sulfates, and synthetic fillers.</p>"
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "title": "Small-Batch Craftsmanship",
+            "description": "<p>Every jar of Rejuvenating Pain Balm, bottle of EZ Massage Oil, and bar of Turmeric Soap is mindfully crafted in small batches for peak freshness.</p>"
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "title": "Mindful Everyday Relief",
+            "description": "<p>Designed to turn ordinary self-care into a restorative ritual — soothing tired muscles, calming tension, and bringing stillness to your day.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3"
+      ],
+      "settings": {
+        "eyebrow": "Our Story · Endless Zen",
+        "heading": "Rooted in Pure Botanicals,",
+        "heading_highlight": "Crafted for Everyday Calm",
+        "subtext": "Endless Zen was born from a simple belief: soothing relief for your body, skin, and mind should come straight from nature — never harsh chemicals.",
+        "manifesto_label": "The Endless Zen Promise",
+        "manifesto_quote": "True wellness begins when nature's purest ingredients meet daily stillness.",
+        "cta_label": "Explore Our Botanicals",
+        "cta_link": "shopify://collections/all",
+        "container_max_width": 1520,
+        "bg_color": "#FFFFFF",
+        "tint_color": "#FAF7F9",
+        "text_color": "#1C2430",
+        "accent_color": "#B43372",
+        "secondary_color": "#BAD9EE"
+      }
+    },
+    "zen_story": {
+      "type": "zen-story",
+      "blocks": {
+        "highlight_1": {
+          "type": "highlight",
+          "settings": {
+            "value": "100%",
+            "label": "Pure Botanicals"
+          }
+        },
+        "highlight_2": {
+          "type": "highlight",
+          "settings": {
+            "value": "Small",
+            "label": "Batch Handcrafted"
+          }
+        },
+        "highlight_3": {
+          "type": "highlight",
+          "settings": {
+            "value": "Zero",
+            "label": "Harsh Synthetics"
+          }
+        }
+      },
+      "block_order": [
+        "highlight_1",
+        "highlight_2",
+        "highlight_3"
+      ],
+      "settings": {
+        "image_position": "right",
+        "image_badge": "Handcrafted with Care",
+        "eyebrow": "How It Began",
+        "heading": "From Nature's Apothecary,",
+        "heading_highlight": "To Your Daily Ritual",
+        "story_text": "<p>What started as a personal search for gentle, genuinely effective muscle and joint relief grew into Endless Zen — a collection of botanical remedies made to comfort tired bodies and nourish skin naturally.</p><p>Each blend combines time-honored herbs like turmeric, eucalyptus, and restorative plant oils so you can unwind with complete peace of mind.</p>",
+        "cta_label": "Shop All Products",
+        "cta_link": "shopify://collections/all",
+        "full_width_split": true,
+        "container_max_width": 1520,
+        "bg_color": "#FFFFFF",
+        "text_color": "#1C2430",
+        "accent_color": "#B43372",
+        "secondary_color": "#BAD9EE",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "zen_reviews": {
+      "type": "zen-reviews",
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "quote": "<p>I ordered the EZ Massage Oil and Rejuvenating Pain Balm after long weeks of back tension. Within minutes of applying, my shoulders felt completely relaxed. You can tell so much care goes into every small batch.</p>",
+            "author": "AMANDA",
+            "rating": 5
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "quote": "<p>The Rejuvenating Turmeric Pain Soap is now a daily staple in my shower routine. It leaves my skin feeling calm, hydrated, and refreshed without any harsh scent or dryness.</p>",
+            "author": "LALA",
+            "rating": 5
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "quote": "<p>I gifted the Endless Growth Hair Oil and Massage Oil to my sister for her birthday and she fell in love with both! The packaging felt thoughtful and the natural botanical blend smells heavenly.</p>",
+            "author": "RHODA",
+            "rating": 5
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "quote": "<p>After three weeks of using the Endless Growth Hair Oil, my scalp feels noticeably nourished and my hair has a healthy natural shine. Definitely coming back for the 8 oz Pain Balm next!</p>",
+            "author": "SOPHIA",
+            "rating": 5
+          }
+        }
+      },
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4"
+      ],
+      "settings": {
+        "eyebrow": "REAL RELIEF · REAL CALM",
+        "heading": "Happy Customers",
+        "scroll_speed": 44,
+        "pause_on_hover": true,
+        "card_radius": 12,
+        "bg_color": "#FFFFFF",
+        "card_bg_color": "#FDF1F7",
+        "text_color": "#1C2430",
+        "accent_color": "#B43372",
+        "padding_top": 80,
+        "padding_bottom": 88
+      }
+    }
+  },
+  "order": [
+    "zen_about",
+    "zen_story",
+    "zen_reviews"
+  ]
+}

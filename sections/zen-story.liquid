@@ -1,0 +1,316 @@
+{{ 'section-zen-story.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.7 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign zs_bg = section.settings.bg_color | default: '#FFFFFF'
+  assign zs_text = section.settings.text_color | default: '#1C2430'
+  assign zs_accent = section.settings.accent_color | default: '#B43372'
+  assign zs_secondary = section.settings.secondary_color | default: '#BAD9EE'
+-%}
+
+<section
+  class="zen-story{% if section.settings.full_width_split %} zen-story--full-bleed{% endif %} section-{{ section.id }}-padding"
+  style="
+    --zs-max-width: {{ section.settings.container_max_width | default: 1520 }}px;
+    --zs-bg: {{ zs_bg }};
+    --zs-text: {{ zs_text }};
+    --zs-muted: rgba({{ zs_text | color_extract: 'red' }}, {{ zs_text | color_extract: 'green' }}, {{ zs_text | color_extract: 'blue' }}, 0.72);
+    --zs-accent: {{ zs_accent }};
+    --zs-accent-rgb: {{ zs_accent | color_extract: 'red' }}, {{ zs_accent | color_extract: 'green' }}, {{ zs_accent | color_extract: 'blue' }};
+    --zs-secondary: {{ zs_secondary }};
+    --zs-secondary-rgb: {{ zs_secondary | color_extract: 'red' }}, {{ zs_secondary | color_extract: 'green' }}, {{ zs_secondary | color_extract: 'blue' }};
+  "
+>
+  <div class="zen-story__container">
+    <div class="zen-story__grid{% if section.settings.image_position == 'right' %} zen-story__grid--image-right{% endif %}">
+      <div class="zen-story__media-col{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        <div class="zen-story__media-wrap">
+          <div class="zen-story__media-frame">
+            {%- if section.settings.image != blank -%}
+              {{
+                section.settings.image
+                | image_url: width: 1600
+                | image_tag:
+                  widths: '400, 600, 800, 1200, 1600',
+                  sizes: '(min-width: 990px) 48vw, 100vw',
+                  loading: 'lazy',
+                  alt: section.settings.image.alt | default: section.settings.heading
+              }}
+            {%- else -%}
+              <img
+                src="{{ 'endless-zen-hero.jpg' | asset_url }}"
+                alt="{{ section.settings.heading | default: shop.name | escape }}"
+                width="1600"
+                height="1200"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </div>
+
+          {%- if section.settings.image_badge != blank -%}
+            <div class="zen-story__caption-badge">{{ section.settings.image_badge | escape }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <div class="zen-story__content-col{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="zen-story__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank or section.settings.heading_highlight != blank -%}
+          <h2 class="zen-story__heading">
+            {{ section.settings.heading | escape }}
+            {%- if section.settings.heading_highlight != blank -%}
+              <span class="zen-story__heading-accent">{{ section.settings.heading_highlight | escape }}</span>
+            {%- endif -%}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.story_text != blank -%}
+          <div class="zen-story__body rte">{{ section.settings.story_text }}</div>
+        {%- endif -%}
+
+        {%- if section.blocks.size > 0 -%}
+          <div class="zen-story__highlights">
+            {%- for block in section.blocks -%}
+              <div class="zen-story__highlight" {{ block.shopify_attributes }}>
+                {%- if block.settings.value != blank -%}
+                  <span class="zen-story__highlight-val">{{ block.settings.value | escape }}</span>
+                {%- endif -%}
+                {%- if block.settings.label != blank -%}
+                  <span class="zen-story__highlight-label">{{ block.settings.label | escape }}</span>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.cta_label != blank -%}
+          <a
+            href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}"
+            class="zen-story__cta button"
+          >
+            {{ section.settings.cta_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Zen Story",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 3,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Story Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Editorial image",
+      "info": "Leave empty to show the default Endless Zen product photo."
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Image on left"
+        },
+        {
+          "value": "right",
+          "label": "Image on right"
+        }
+      ],
+      "default": "left",
+      "label": "Desktop image position"
+    },
+    {
+      "type": "text",
+      "id": "image_badge",
+      "default": "Handcrafted in Small Batches",
+      "label": "Image caption badge",
+      "info": "Leave blank to hide badge."
+    },
+    {
+      "type": "header",
+      "content": "Story Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Our Philosophy",
+      "label": "Eyebrow label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Crafted for Deep Relief,",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "default": "Rooted in Nature",
+      "label": "Highlighted heading line"
+    },
+    {
+      "type": "richtext",
+      "id": "story_text",
+      "default": "<p>At Endless Zen, we believe everyday relief should feel like a restorative ritual. Each bottle of our EZ Massage Oil, jar of Rejuvenating Pain Balm, and bar of Turmeric Pain Soap is thoughtfully handcrafted using pure, plant-powered botanicals.</p><p>Free from harsh synthetics and fillers, our small-batch remedies are made to quiet tired muscles, nourish your skin and scalp, and bring calm back to your daily routine.</p>",
+      "label": "Story description"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "default": "Discover Our Story",
+      "label": "Button label",
+      "info": "Leave blank to hide button."
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Brand Colors"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width_split",
+      "default": true,
+      "label": "Full-width edge-to-edge split layout"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1120,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Container max width",
+      "default": 1520
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "default": "#FFFFFF",
+      "label": "Section background color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "default": "#1C2430",
+      "label": "Text color"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "default": "#B43372",
+      "label": "Primary brand accent color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "default": "#BAD9EE",
+      "label": "Secondary accent & frame color"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "Story highlight",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "default": "100%",
+          "label": "Highlight value"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "default": "Natural Botanicals",
+          "label": "Highlight label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Zen Story",
+      "blocks": [
+        {
+          "type": "highlight",
+          "settings": {
+            "value": "100%",
+            "label": "Pure Botanicals"
+          }
+        },
+        {
+          "type": "highlight",
+          "settings": {
+            "value": "Small",
+            "label": "Batch Handcrafted"
+          }
+        },
+        {
+          "type": "highlight",
+          "settings": {
+            "value": "Zero",
+            "label": "Harsh Synthetics"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

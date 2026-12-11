@@ -1,0 +1,335 @@
+{{ 'section-zen-benefits.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.7 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign zb_bg = section.settings.bg_color | default: '#FAF7F9'
+  assign zb_card_bg = section.settings.card_bg_color | default: '#FFFFFF'
+  assign zb_text = section.settings.text_color | default: '#1C2430'
+  assign zb_accent = section.settings.accent_color | default: '#B43372'
+  assign zb_secondary = section.settings.secondary_color | default: '#BAD9EE'
+-%}
+
+<section
+  class="zen-benefits section-{{ section.id }}-padding"
+  style="
+    --zb-max-width: {{ section.settings.container_max_width | default: 1520 }}px;
+    --zb-bg: {{ zb_bg }};
+    --zb-card-bg: {{ zb_card_bg }};
+    --zb-text: {{ zb_text }};
+    --zb-muted: rgba({{ zb_text | color_extract: 'red' }}, {{ zb_text | color_extract: 'green' }}, {{ zb_text | color_extract: 'blue' }}, 0.7);
+    --zb-accent: {{ zb_accent }};
+    --zb-accent-rgb: {{ zb_accent | color_extract: 'red' }}, {{ zb_accent | color_extract: 'green' }}, {{ zb_accent | color_extract: 'blue' }};
+    --zb-secondary: {{ zb_secondary }};
+    --zb-secondary-rgb: {{ zb_secondary | color_extract: 'red' }}, {{ zb_secondary | color_extract: 'green' }}, {{ zb_secondary | color_extract: 'blue' }};
+  "
+>
+  <div class="zen-benefits__container">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.subtext != blank -%}
+      <div class="zen-benefits__header{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="zen-benefits__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="zen-benefits__heading inline-richtext">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtext != blank -%}
+          <p class="zen-benefits__subtext">{{ section.settings.subtext | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="zen-benefits__grid">
+      {%- for block in section.blocks -%}
+        <article
+          class="zen-benefits__card{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
+          {{ block.shopify_attributes }}
+          {% if settings.animations_reveal_on_scroll %}
+            data-cascade
+            style="--animation-order: {{ forloop.index }};"
+          {% endif %}
+        >
+          <div class="zen-benefits__card-top">
+            <div class="zen-benefits__icon-wrap" aria-hidden="true">
+              {%- case block.settings.icon -%}
+                {%- when 'leaf' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                  </svg>
+                {%- when 'drop' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                    <path d="M9.5 14.5a3.5 3.5 0 0 0 3.5 3.5"/>
+                  </svg>
+                {%- when 'sparkle' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/>
+                    <path d="M19 3v4M17 5h4"/>
+                  </svg>
+                {%- when 'heart' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>
+                  </svg>
+                {%- when 'shield' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                {%- else -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 4c-2 3-3 6-3 8.5a3 3 0 0 0 6 0C15 10 14 7 12 4z"/>
+                    <path d="M9 12.5C6.5 11 4.5 11.5 3 13c1.5 2.5 4.5 4 9 4s7.5-1.5 9-4c-1.5-1.5-3.5-2-6-0.5"/>
+                    <path d="M12 17v3"/>
+                  </svg>
+              {%- endcase -%}
+            </div>
+
+            {%- if section.settings.show_numbers -%}
+              <span class="zen-benefits__index">0{{ forloop.index }}</span>
+            {%- endif -%}
+          </div>
+
+          {%- if block.settings.title != blank -%}
+            <h3 class="zen-benefits__card-title">{{ block.settings.title | escape }}</h3>
+          {%- endif -%}
+
+          {%- if block.settings.description != blank -%}
+            <div class="zen-benefits__card-text rte">{{ block.settings.description }}</div>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+
+    {%- if section.settings.cta_label != blank -%}
+      <div class="zen-benefits__footer">
+        <a
+          href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}"
+          class="zen-benefits__cta button"
+        >
+          {{ section.settings.cta_label | escape }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Zen Benefits",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Section Header"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Why Endless Zen",
+      "label": "Eyebrow label"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "default": "Pure Botanicals, Honest Relief",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "default": "Every bottle, balm, and soap bar is thoughtfully formulated with clean, plant-powered ingredients for real everyday comfort.",
+      "label": "Subheading"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_numbers",
+      "default": true,
+      "label": "Show editorial index numbers (01, 02, 03)"
+    },
+    {
+      "type": "header",
+      "content": "Action Button (Optional)"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "info": "Leave blank to hide button."
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Brand Colors"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1120,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Container max width",
+      "default": 1520
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "default": "#FAF7F9",
+      "label": "Section background color"
+    },
+    {
+      "type": "color",
+      "id": "card_bg_color",
+      "default": "#FFFFFF",
+      "label": "Card background color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "default": "#1C2430",
+      "label": "Text color"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "default": "#B43372",
+      "label": "Primary brand accent color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "default": "#BAD9EE",
+      "label": "Secondary accent & border color"
+    },
+    {
+      "type": "header",
+      "content": "Section Padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 80
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "options": [
+            {
+              "value": "leaf",
+              "label": "Botanical leaf"
+            },
+            {
+              "value": "drop",
+              "label": "Pure oil drop"
+            },
+            {
+              "value": "lotus",
+              "label": "Zen lotus"
+            },
+            {
+              "value": "sparkle",
+              "label": "Handcrafted sparkle"
+            },
+            {
+              "value": "heart",
+              "label": "Gentle care heart"
+            },
+            {
+              "value": "shield",
+              "label": "Clean purity shield"
+            }
+          ],
+          "default": "leaf",
+          "label": "Icon"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "default": "100% Pure Botanicals",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "default": "<p>Cold-pressed plant oils, organic turmeric, and natural herbal extracts — completely free from harsh chemicals or synthetic fillers.</p>",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Zen Benefits",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "100% Pure Botanicals",
+            "description": "<p>Cold-pressed plant oils, organic turmeric, and soothing herbal extracts — completely free from harsh chemicals, parabens, or synthetic fillers.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "drop",
+            "title": "Targeted Relief & Calm",
+            "description": "<p>Deeply nourishing formulas crafted to ease muscle tension, comfort tired joints, revitalize hair roots, and restore everyday balance.</p>"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "icon": "lotus",
+            "title": "Small-Batch Handcrafted",
+            "description": "<p>Mindfully blended and poured in small batches to preserve natural potency, rich aroma, and authentic apothecary quality in every jar.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

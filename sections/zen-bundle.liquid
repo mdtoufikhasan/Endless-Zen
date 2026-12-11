@@ -1,0 +1,356 @@
+{{ 'section-zen-bundle.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.7 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign zbun_accent = section.settings.accent_color | default: '#B43372'
+  assign zbun_secondary = section.settings.secondary_color | default: '#BAD9EE'
+
+  assign bundle_product_1 = product
+  assign bundle_product_2 = section.settings.bundle_product_2
+  assign bundle_product_3 = section.settings.bundle_product_3
+
+  if bundle_product_2 == blank or bundle_product_3 == blank
+    for p in collections.all.products
+      if p.id != product.id and p.available
+        if bundle_product_2 == blank
+          assign bundle_product_2 = p
+        elsif bundle_product_3 == blank and p.id != bundle_product_2.id
+          assign bundle_product_3 = p
+        endif
+      endif
+    endfor
+  endif
+-%}
+
+{%- if bundle_product_1 != blank and bundle_product_2 != blank -%}
+  {%- assign p1_var = bundle_product_1.selected_or_first_available_variant -%}
+  {%- assign p2_var = bundle_product_2.selected_or_first_available_variant -%}
+  {%- assign p3_var = bundle_product_3.selected_or_first_available_variant -%}
+  {%- assign initial_total = p1_var.price | plus: p2_var.price -%}
+  {%- assign initial_count = 2 -%}
+  {%- if bundle_product_3 != blank and p3_var != blank -%}
+    {%- assign initial_total = initial_total | plus: p3_var.price -%}
+    {%- assign initial_count = 3 -%}
+  {%- endif -%}
+
+  <section
+    class="zen-bundle section-{{ section.id }}-padding"
+    id="ZenBundle-{{ section.id }}"
+    style="
+      --zbun-max-width: {{ section.settings.container_max_width | default: 1520 }}px;
+      --zbun-bg: {{ section.settings.bg_color | default: '#FAF7F9' }};
+      --zbun-accent: {{ zbun_accent }};
+      --zbun-accent-rgb: {{ zbun_accent | color_extract: 'red' }}, {{ zbun_accent | color_extract: 'green' }}, {{ zbun_accent | color_extract: 'blue' }};
+      --zbun-secondary: {{ zbun_secondary }};
+      --zbun-secondary-rgb: {{ zbun_secondary | color_extract: 'red' }}, {{ zbun_secondary | color_extract: 'green' }}, {{ zbun_secondary | color_extract: 'blue' }};
+    "
+  >
+    <div class="zen-bundle__container">
+      <div class="zen-bundle__header">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="zen-bundle__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="zen-bundle__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtext != blank -%}
+          <p class="zen-bundle__subtext">{{ section.settings.subtext | escape }}</p>
+        {%- endif -%}
+      </div>
+
+      <div class="zen-bundle__layout">
+        <div class="zen-bundle__items">
+          {%- comment -%} Item 1: Current Product {%- endcomment -%}
+          <div class="zen-bundle__card" data-bundle-card>
+            <label class="zen-bundle__check-label">
+              <input
+                type="checkbox"
+                class="zen-bundle__checkbox"
+                data-variant-id="{{ p1_var.id }}"
+                data-price="{{ p1_var.price }}"
+                checked
+              >
+              <span>This Item</span>
+            </label>
+            <div class="zen-bundle__media">
+              {%- if bundle_product_1.featured_image != blank -%}
+                {{ bundle_product_1.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: bundle_product_1.title }}
+              {%- endif -%}
+            </div>
+            <div class="zen-bundle__card-body">
+              <a href="{{ bundle_product_1.url }}" class="zen-bundle__card-title">{{ bundle_product_1.title | escape }}</a>
+              <span class="zen-bundle__card-price">{{ p1_var.price | money }}</span>
+            </div>
+          </div>
+
+          {%- comment -%} Item 2 {%- endcomment -%}
+          <div class="zen-bundle__card" data-bundle-card>
+            <label class="zen-bundle__check-label">
+              <input
+                type="checkbox"
+                class="zen-bundle__checkbox"
+                data-variant-id="{{ p2_var.id }}"
+                data-price="{{ p2_var.price }}"
+                checked
+              >
+              <span>Add</span>
+            </label>
+            <div class="zen-bundle__media">
+              {%- if bundle_product_2.featured_image != blank -%}
+                {{ bundle_product_2.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: bundle_product_2.title }}
+              {%- endif -%}
+            </div>
+            <div class="zen-bundle__card-body">
+              <a href="{{ bundle_product_2.url }}" class="zen-bundle__card-title">{{ bundle_product_2.title | escape }}</a>
+              <span class="zen-bundle__card-price">{{ p2_var.price | money }}</span>
+            </div>
+          </div>
+
+          {%- comment -%} Item 3 {%- endcomment -%}
+          {%- if bundle_product_3 != blank and p3_var != blank -%}
+            <div class="zen-bundle__card" data-bundle-card>
+              <label class="zen-bundle__check-label">
+                <input
+                  type="checkbox"
+                  class="zen-bundle__checkbox"
+                  data-variant-id="{{ p3_var.id }}"
+                  data-price="{{ p3_var.price }}"
+                  checked
+                >
+                <span>Add</span>
+              </label>
+              <div class="zen-bundle__media">
+                {%- if bundle_product_3.featured_image != blank -%}
+                  {{ bundle_product_3.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: bundle_product_3.title }}
+                {%- endif -%}
+              </div>
+              <div class="zen-bundle__card-body">
+                <a href="{{ bundle_product_3.url }}" class="zen-bundle__card-title">{{ bundle_product_3.title | escape }}</a>
+                <span class="zen-bundle__card-price">{{ p3_var.price | money }}</span>
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="zen-bundle__summary">
+          {%- if section.settings.promo_badge != blank -%}
+            <span class="zen-bundle__badge">{{ section.settings.promo_badge | escape }}</span>
+          {%- endif -%}
+          <h3 class="zen-bundle__summary-title">{{ section.settings.summary_heading | default: 'Your Custom Ritual Set' | escape }}</h3>
+          <p class="zen-bundle__summary-count" data-bundle-count>{{ initial_count }} items selected</p>
+
+          <div class="zen-bundle__price-row">
+            <span class="zen-bundle__price-label">Bundle Total</span>
+            <span class="zen-bundle__total-price" data-bundle-total>{{ initial_total | money }}</span>
+          </div>
+
+          <button type="button" class="zen-bundle__add-btn button" data-bundle-submit>
+            {{ section.settings.button_label | default: 'Add Bundle to Cart' | escape }}
+          </button>
+          <p class="zen-bundle__status" data-bundle-status aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    (() => {
+      const root = document.getElementById('ZenBundle-{{ section.id }}');
+      if (!root) return;
+
+      const checkboxes = Array.from(root.querySelectorAll('.zen-bundle__checkbox'));
+      const totalEl = root.querySelector('[data-bundle-total]');
+      const countEl = root.querySelector('[data-bundle-count]');
+      const submitBtn = root.querySelector('[data-bundle-submit]');
+      const statusEl = root.querySelector('[data-bundle-status]');
+      const currencySymbol = {{ cart.currency.symbol | json }};
+
+      function formatMoney(cents) {
+        return currencySymbol + (cents / 100).toFixed(2);
+      }
+
+      function updateSummary() {
+        let total = 0;
+        let count = 0;
+        checkboxes.forEach((cb) => {
+          const card = cb.closest('[data-bundle-card]');
+          if (cb.checked) {
+            total += parseInt(cb.dataset.price || '0', 10);
+            count += 1;
+            card && card.classList.remove('is-unchecked');
+          } else {
+            card && card.classList.add('is-unchecked');
+          }
+        });
+        totalEl.textContent = formatMoney(total);
+        countEl.textContent = count === 1 ? '1 item selected' : `${count} items selected`;
+        submitBtn.disabled = count === 0;
+      }
+
+      checkboxes.forEach((cb) => cb.addEventListener('change', updateSummary));
+
+      submitBtn.addEventListener('click', async () => {
+        const items = checkboxes
+          .filter((cb) => cb.checked && cb.dataset.variantId)
+          .map((cb) => ({ id: parseInt(cb.dataset.variantId, 10), quantity: 1 }));
+
+        if (!items.length) return;
+        submitBtn.disabled = true;
+        statusEl.textContent = 'Adding bundle to cart...';
+
+        try {
+          const cartDrawer = document.querySelector('cart-drawer');
+          const sections = cartDrawer ? cartDrawer.getSectionsToRender().map((s) => s.id) : [];
+
+          const res = await fetch(`${window.Shopify?.routes?.root || '/'}cart/add.js`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ items, sections: sections.join(',') }),
+          });
+
+          if (!res.ok) throw new Error('Unable to add bundle');
+          const data = await res.json();
+
+          if (cartDrawer && data.sections) {
+            cartDrawer.classList.remove('is-empty');
+            cartDrawer.renderContents(data);
+            statusEl.textContent = 'Bundle added to your cart!';
+          } else {
+            window.location.href = `${window.Shopify?.routes?.root || '/'}cart`;
+          }
+        } catch (err) {
+          statusEl.textContent = 'Please try again or add items individually.';
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Zen Bundle",
+  "tag": "section",
+  "class": "section",
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Complete Your Ritual",
+      "label": "Eyebrow label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Frequently Bought Together",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "default": "Pair your favorite Endless Zen remedies together for head-to-toe natural relief and daily calm.",
+      "label": "Subheading"
+    },
+    {
+      "type": "product",
+      "id": "bundle_product_2",
+      "label": "Second bundle product (optional)",
+      "info": "Leave blank to automatically pair with another product from your store."
+    },
+    {
+      "type": "product",
+      "id": "bundle_product_3",
+      "label": "Third bundle product (optional)",
+      "info": "Leave blank to automatically pair with another product from your store."
+    },
+    {
+      "type": "text",
+      "id": "promo_badge",
+      "default": "Botanical Ritual Bundle",
+      "label": "Promotional badge text"
+    },
+    {
+      "type": "text",
+      "id": "summary_heading",
+      "default": "Your Custom Ritual Set",
+      "label": "Summary box heading"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "default": "Add Bundle to Cart",
+      "label": "Add bundle button label"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1120,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Container max width",
+      "default": 1520
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "default": "#FAF7F9",
+      "label": "Section background color"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "default": "#B43372",
+      "label": "Primary brand accent color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "default": "#BAD9EE",
+      "label": "Secondary accent & border color"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "Zen Bundle"
+    }
+  ]
+}
+{% endschema %}

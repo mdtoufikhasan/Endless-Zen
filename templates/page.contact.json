@@ -1,0 +1,82 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "zen_contact": {
+      "type": "zen-contact",
+      "blocks": {
+        "info_email": {
+          "type": "info",
+          "settings": {
+            "icon": "mail",
+            "label": "Email Us",
+            "content": "<p>support@endlesszen.com</p>"
+          }
+        },
+        "info_hours": {
+          "type": "info",
+          "settings": {
+            "icon": "clock",
+            "label": "Customer Care Hours",
+            "content": "<p>Monday – Friday · 9:00 AM – 6:00 PM EST<br>Replies within 24 hours</p>"
+          }
+        },
+        "info_studio": {
+          "type": "info",
+          "settings": {
+            "icon": "pin",
+            "label": "Small-Batch Studio",
+            "content": "<p>Handcrafted with pure natural botanicals &amp; shipped with care nationwide.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "info_email",
+        "info_hours",
+        "info_studio"
+      ],
+      "settings": {
+        "eyebrow": "Get In Touch",
+        "heading": "We'd Love to",
+        "heading_highlight": "Hear From You",
+        "subtext": "Have a question about our botanical oils, pain balms, or your order? Our team is here to help you find your calm.",
+        "info_heading": "Direct Care & Support",
+        "info_description": "Reach out anytime for personalized product recommendations, order assistance, or wholesale inquiries.",
+        "show_social": true,
+        "social_heading": "Follow Our Rituals",
+        "form_heading": "Send Us a Message",
+        "form_subtext": "Fill out the form below and we will reply within 24 business hours.",
+        "name_label": "Full Name",
+        "name_placeholder": "Your name",
+        "email_label": "Email Address",
+        "email_placeholder": "you@example.com",
+        "phone_label": "Phone Number",
+        "phone_placeholder": "Optional",
+        "subject_label": "Subject",
+        "subject_placeholder": "Order, Product Question, Wholesale...",
+        "message_label": "Message",
+        "message_placeholder": "Tell us how we can help...",
+        "submit_label": "Send Message",
+        "success_message": "Thank you for reaching out! We will get back to you within 24 hours.",
+        "container_max_width": 1520,
+        "bg_color": "#FFFFFF",
+        "panel_bg_color": "#FAF7F9",
+        "text_color": "#1C2430",
+        "accent_color": "#B43372",
+        "secondary_color": "#BAD9EE",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    }
+  },
+  "order": [
+    "zen_contact"
+  ]
+}

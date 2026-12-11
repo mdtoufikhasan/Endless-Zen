@@ -1,0 +1,309 @@
+{{ 'section-zen-product-reviews.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.7 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.7 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign zpr_accent = section.settings.accent_color | default: '#B43372'
+  assign zpr_secondary = section.settings.secondary_color | default: '#BAD9EE'
+-%}
+
+<section
+  class="zen-prod-reviews section-{{ section.id }}-padding"
+  id="ZenProdReviews-{{ section.id }}"
+  style="
+    --zpr-max-width: {{ section.settings.container_max_width | default: 1520 }}px;
+    --zpr-accent: {{ zpr_accent }};
+    --zpr-accent-rgb: {{ zpr_accent | color_extract: 'red' }}, {{ zpr_accent | color_extract: 'green' }}, {{ zpr_accent | color_extract: 'blue' }};
+    --zpr-secondary: {{ zpr_secondary }};
+    --zpr-secondary-rgb: {{ zpr_secondary | color_extract: 'red' }}, {{ zpr_secondary | color_extract: 'green' }}, {{ zpr_secondary | color_extract: 'blue' }};
+  "
+>
+  <div class="zen-prod-reviews__container">
+    <div class="zen-prod-reviews__top">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="zen-prod-reviews__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2 class="zen-prod-reviews__heading">{{ section.settings.heading | default: 'Customer Reviews' | escape }}</h2>
+        <div class="zen-prod-reviews__score-row">
+          <span class="zen-prod-reviews__big-score">{{ section.settings.average_rating | default: '4.9' | escape }}</span>
+          <div>
+            <div class="zen-prod-reviews__stars" aria-label="{{ section.settings.average_rating | default: '4.9' }} out of 5 stars">
+              {%- for i in (1..5) -%}
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.58 5.23 5.77.84-4.18 4.07.99 5.75L10 14.67l-5.16 2.72.99-5.75L1.65 7.57l5.77-.84L10 1.5z"/></svg>
+              {%- endfor -%}
+            </div>
+            <span class="zen-prod-reviews__based-on">{{ section.settings.review_count_label | default: 'Based on verified reviews' | escape }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="zen-prod-reviews__bars" aria-hidden="true">
+        <div class="zen-prod-reviews__bar-row"><span>5 ★</span><div class="zen-prod-reviews__bar-track"><div class="zen-prod-reviews__bar-fill" style="width: 92%;"></div></div><span>92%</span></div>
+        <div class="zen-prod-reviews__bar-row"><span>4 ★</span><div class="zen-prod-reviews__bar-track"><div class="zen-prod-reviews__bar-fill" style="width: 8%;"></div></div><span>8%</span></div>
+        <div class="zen-prod-reviews__bar-row"><span>3 ★</span><div class="zen-prod-reviews__bar-track"><div class="zen-prod-reviews__bar-fill" style="width: 0%;"></div></div><span>0%</span></div>
+        <div class="zen-prod-reviews__bar-row"><span>2 ★</span><div class="zen-prod-reviews__bar-track"><div class="zen-prod-reviews__bar-fill" style="width: 0%;"></div></div><span>0%</span></div>
+        <div class="zen-prod-reviews__bar-row"><span>1 ★</span><div class="zen-prod-reviews__bar-track"><div class="zen-prod-reviews__bar-fill" style="width: 0%;"></div></div><span>0%</span></div>
+      </div>
+
+      <div>
+        <button type="button" class="zen-prod-reviews__write-btn button" data-toggle-review-form>
+          {{ section.settings.write_button_label | default: 'Write a Review' | escape }}
+        </button>
+      </div>
+    </div>
+
+    {%- form 'contact', id: 'ZenReviewForm' -%}
+      <div class="zen-prod-reviews__form-wrap{% if form.posted_successfully? or form.errors %} is-open{% endif %}" data-review-form-wrap>
+        <h3 class="zen-prod-reviews__form-title">Share Your Experience with {{ product.title | escape }}</h3>
+
+        {%- if form.posted_successfully? -%}
+          <p style="color: var(--zpr-accent); font-weight: 600; margin-bottom: 2rem;">
+            Thank you! Your review has been submitted and will appear once approved.
+          </p>
+        {%- endif -%}
+
+        <input type="hidden" name="contact[Subject]" value="Product Review: {{ product.title | escape }}">
+        <input type="hidden" name="contact[Rating]" value="5 Stars" data-rating-input>
+
+        <div class="zen-prod-reviews__star-picker" role="radiogroup" aria-label="Select star rating">
+          {%- for star in (1..5) -%}
+            <button type="button" class="zen-prod-reviews__star-btn is-active" data-star-val="{{ star }}" aria-label="{{ star }} stars">
+              <svg viewBox="0 0 20 20"><path d="M10 1.5l2.58 5.23 5.77.84-4.18 4.07.99 5.75L10 14.67l-5.16 2.72.99-5.75L1.65 7.57l5.77-.84L10 1.5z"/></svg>
+            </button>
+          {%- endfor -%}
+        </div>
+
+        <div class="zen-prod-reviews__form-grid zen-prod-reviews__form-grid--2col">
+          <input type="text" name="contact[name]" class="zen-prod-reviews__input" placeholder="Your Name *" required>
+          <input type="email" name="contact[email]" class="zen-prod-reviews__input" placeholder="Your Email *" required>
+        </div>
+
+        <div class="zen-prod-reviews__form-grid">
+          <input type="text" name="contact[Review Title]" class="zen-prod-reviews__input" placeholder="Review Headline (e.g. Instant muscle relief!)" required>
+          <textarea name="contact[body]" rows="4" class="zen-prod-reviews__textarea" placeholder="Tell others what you loved about this product..." required></textarea>
+        </div>
+
+        <button type="submit" class="zen-prod-reviews__submit button">Submit Review</button>
+      </div>
+    {%- endform -%}
+
+    <div class="zen-prod-reviews__grid">
+      {%- for block in section.blocks -%}
+        <article class="zen-prod-reviews__card" {{ block.shopify_attributes }}>
+          <div>
+            <div class="zen-prod-reviews__stars" aria-label="{{ block.settings.rating }} out of 5 stars">
+              {%- for i in (1..block.settings.rating) -%}
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.5l2.58 5.23 5.77.84-4.18 4.07.99 5.75L10 14.67l-5.16 2.72.99-5.75L1.65 7.57l5.77-.84L10 1.5z"/></svg>
+              {%- endfor -%}
+            </div>
+            {%- if block.settings.title != blank -%}
+              <h3 class="zen-prod-reviews__card-title">{{ block.settings.title | escape }}</h3>
+            {%- endif -%}
+            {%- if block.settings.quote != blank -%}
+              <div class="zen-prod-reviews__card-body rte">{{ block.settings.quote }}</div>
+            {%- endif -%}
+          </div>
+          <div class="zen-prod-reviews__card-meta">
+            <span class="zen-prod-reviews__author">{{ block.settings.author | escape }}</span>
+            <span class="zen-prod-reviews__verified">✓ Verified Buyer</span>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (() => {
+    const root = document.getElementById('ZenProdReviews-{{ section.id }}');
+    if (!root) return;
+    const toggleBtn = root.querySelector('[data-toggle-review-form]');
+    const formWrap = root.querySelector('[data-review-form-wrap]');
+    const starBtns = Array.from(root.querySelectorAll('[data-star-val]'));
+    const ratingInput = root.querySelector('[data-rating-input]');
+
+    if (toggleBtn && formWrap) {
+      toggleBtn.addEventListener('click', () => {
+        formWrap.classList.toggle('is-open');
+      });
+    }
+
+    starBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = parseInt(btn.dataset.starVal || '5', 10);
+        if (ratingInput) ratingInput.value = `${val} Stars`;
+        starBtns.forEach((b) => {
+          b.classList.toggle('is-active', parseInt(b.dataset.starVal || '0', 10) <= val);
+        });
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Zen Product Reviews",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 9,
+  "enabled_on": {
+    "templates": ["product"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Verified Feedback",
+      "label": "Eyebrow label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Customer Reviews",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "average_rating",
+      "default": "4.9",
+      "label": "Average rating display"
+    },
+    {
+      "type": "text",
+      "id": "review_count_label",
+      "default": "Based on verified customer reviews",
+      "label": "Review count label"
+    },
+    {
+      "type": "text",
+      "id": "write_button_label",
+      "default": "Write a Review",
+      "label": "Write a review button label"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1120,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Container max width",
+      "default": 1520
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "default": "#B43372",
+      "label": "Primary brand accent color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "default": "#BAD9EE",
+      "label": "Secondary accent & border color"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding top",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Padding bottom",
+      "default": 72
+    }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Product review",
+      "settings": [
+        {
+          "type": "range",
+          "id": "rating",
+          "min": 1,
+          "max": 5,
+          "step": 1,
+          "default": 5,
+          "label": "Star rating"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "default": "Truly soothing relief",
+          "label": "Review headline"
+        },
+        {
+          "type": "richtext",
+          "id": "quote",
+          "default": "<p>I felt a noticeable difference within minutes. The natural botanical scent is so calming and it absorbs cleanly without feeling heavy.</p>",
+          "label": "Review text"
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "default": "AMANDA",
+          "label": "Customer name"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Zen Product Reviews",
+      "blocks": [
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Truly soothing relief",
+            "quote": "<p>I felt a noticeable difference within minutes after applying. The natural botanical aroma is calming and it absorbs cleanly without feeling greasy.</p>",
+            "author": "AMANDA"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "Part of my nightly ritual",
+            "quote": "<p>You can immediately tell this is crafted in small batches with pure ingredients. It leaves my skin nourished and helps me unwind every evening.</p>",
+            "author": "SOPHIA"
+          }
+        },
+        {
+          "type": "review",
+          "settings": {
+            "rating": 5,
+            "title": "100% worth repurchasing",
+            "quote": "<p>Ordered one to try and came right back to bundle it with the Massage Oil and Turmeric Soap. Gentle, effective, and beautifully packaged.</p>",
+            "author": "MAYA"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

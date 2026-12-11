@@ -1,0 +1,440 @@
+/* ==========================================================================
+   Endless Zen — Modern Luxury Collection Page (1520px Editorial)
+   ========================================================================== */
+
+/* 1. Editorial Collection Hero Banner */
+.collection-hero--zen {
+  --zcol-bg: #faf7f9;
+  --zcol-text: #1c2430;
+  --zcol-muted: rgba(28, 36, 48, 0.7);
+  --zcol-accent: #b43372;
+  --zcol-accent-rgb: 180, 51, 114;
+  --zcol-secondary: #bad9ee;
+  --zcol-secondary-rgb: 186, 217, 238;
+
+  background-color: var(--zcol-bg) !important;
+  background-image: radial-gradient(
+      ellipse 70% 80% at 50% 0%,
+      rgba(var(--zcol-secondary-rgb), 0.34),
+      transparent 72%
+    ) !important;
+  border-bottom: 1px solid rgba(var(--zcol-secondary-rgb), 0.65);
+  padding: 5.6rem 0 4.8rem;
+}
+
+@media screen and (min-width: 990px) {
+  .collection-hero--zen {
+    padding: 7.6rem 0 6.4rem;
+  }
+}
+
+.collection-hero--zen .collection-hero__inner {
+  max-width: 1520px;
+  padding-left: 2rem;
+  padding-right: 2rem;
+  justify-content: center;
+}
+
+.collection-hero--zen:not(.collection-hero--with-image) .collection-hero__text-wrapper {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 72rem;
+}
+
+.zen-col-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-body-family);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--zcol-accent);
+  margin: 0 0 1.2rem;
+}
+
+.zen-col-hero__eyebrow::before,
+.collection-hero--zen:not(.collection-hero--with-image) .zen-col-hero__eyebrow::after {
+  content: '';
+  width: 2.6rem;
+  height: 1px;
+  background-color: var(--zcol-accent);
+  opacity: 0.65;
+}
+
+.collection-hero--zen .collection-hero__title {
+  font-family: var(--font-heading-family);
+  font-size: clamp(3.4rem, 4.4vw, 5.2rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--zcol-text);
+  margin: 0;
+}
+
+.collection-hero--zen .collection-hero__description {
+  font-size: 1.55rem;
+  line-height: 1.7;
+  color: var(--zcol-muted);
+  margin-top: 1.4rem;
+  max-width: 58rem;
+}
+
+.collection-hero--zen .collection-hero__description p {
+  margin: 0;
+}
+
+.zen-col-hero__count {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 2rem;
+  padding: 0.45rem 1.4rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zcol-accent);
+  background-color: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(var(--zcol-secondary-rgb), 0.9);
+}
+
+/* 2. 1520px Collection Product Grid & Filter Bar */
+.zen-col-grid {
+  --zcg-max-width: 1520px;
+  --zcg-accent: #b43372;
+  --zcg-accent-rgb: 180, 51, 114;
+  --zcg-secondary: #bad9ee;
+  --zcg-secondary-rgb: 186, 217, 238;
+}
+
+.zen-col-grid .page-width {
+  max-width: var(--zcg-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media screen and (min-width: 990px) {
+  .zen-col-grid .page-width {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* Refined Borderless Filter & Sort Bar (Exact Vertical Center Alignment) */
+.zen-col-grid .facets-wrapper {
+  margin-bottom: 2.8rem;
+}
+
+.zen-col-grid .facets__form {
+  display: grid !important;
+  grid-template-columns: 1fr max-content max-content !important;
+  align-items: center !important;
+  gap: 0 3.2rem !important;
+  padding: 0.8rem 0;
+  border-top: none !important;
+  border-bottom: none !important;
+  margin-bottom: 0 !important;
+}
+
+.zen-col-grid .facets__form .active-facets-desktop {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.zen-col-grid .facets__wrapper {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center !important;
+  gap: 0.4rem 2rem;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.zen-col-grid .facets__heading,
+.zen-col-grid .facet-filters__label,
+.zen-col-grid .product-count__text {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.zen-col-grid .facets__heading,
+.zen-col-grid .facet-filters__label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1c2430;
+}
+
+.zen-col-grid .facets__disclosure {
+  margin: 0 !important;
+  display: inline-flex;
+  align-items: center;
+}
+
+.zen-col-grid .facets__summary {
+  margin: 0 !important;
+  padding: 0.4rem 1.8rem 0.4rem 0 !important;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.2 !important;
+  color: rgba(28, 36, 48, 0.82);
+  transition: color 0.2s ease;
+}
+
+.zen-col-grid .facets__summary:hover {
+  color: var(--zcg-accent);
+}
+
+.zen-col-grid .facet-filters {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.zen-col-grid .facet-filters__field {
+  display: flex;
+  align-items: center !important;
+  gap: 1rem;
+  margin: 0 !important;
+}
+
+.zen-col-grid .facet-filters .select {
+  display: inline-flex;
+  align-items: center;
+}
+
+.zen-col-grid .facets__display {
+  border: 1px solid rgba(var(--zcg-secondary-rgb), 0.9);
+  border-radius: 0;
+  box-shadow: 0 18px 40px -20px rgba(28, 36, 48, 0.16);
+}
+
+.zen-col-grid .facet-filters__sort {
+  font-size: 1.35rem;
+  line-height: 1.2 !important;
+  padding-top: 0.4rem !important;
+  padding-bottom: 0.4rem !important;
+  height: auto !important;
+  color: #1c2430;
+}
+
+.zen-col-grid .product-count {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-items: center !important;
+  align-self: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.zen-col-grid .product-count__text {
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  color: rgba(28, 36, 48, 0.65);
+}
+
+.zen-col-grid .active-facets__button-inner {
+  border-radius: 0;
+  border: 1px solid rgba(var(--zcg-accent-rgb), 0.35);
+  background-color: rgba(var(--zcg-accent-rgb), 0.06);
+  color: var(--zcg-accent);
+  box-shadow: none;
+}
+
+/* Equal-Height Luxury Product Grid (Matches Homepage Featured Products) */
+.zen-col-grid .product-grid {
+  --grid-desktop-horizontal-spacing: 2.6rem;
+  --grid-desktop-vertical-spacing: 3.4rem;
+  --grid-mobile-horizontal-spacing: 1.4rem;
+  --grid-mobile-vertical-spacing: 2.2rem;
+  align-items: stretch;
+}
+
+.zen-col-grid .product-grid .grid__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.zen-col-grid .card-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.zen-col-grid .card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  background-color: #ffffff;
+  border: 1px solid rgba(var(--zcg-secondary-rgb), 0.65);
+  border-radius: 0;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.zen-col-grid .card-wrapper:hover .card {
+  transform: translateY(-5px);
+  border-color: rgba(var(--zcg-accent-rgb), 0.32);
+  box-shadow: 0 18px 40px -18px rgba(28, 36, 48, 0.14),
+    0 4px 12px -4px rgba(var(--zcg-accent-rgb), 0.08);
+}
+
+.zen-col-grid .card__inner {
+  position: relative;
+  width: 100% !important;
+  aspect-ratio: 4 / 5;
+  flex: 0 0 auto;
+  border-radius: 0;
+  background-color: #faf7f9;
+  overflow: hidden;
+}
+
+.zen-col-grid .card__inner::before {
+  display: none !important;
+}
+
+.zen-col-grid .card__media {
+  position: absolute !important;
+  inset: 0;
+  margin: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.zen-col-grid .card__media .media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.zen-col-grid .card__media .media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.zen-col-grid .card-wrapper:hover .card__media .media img {
+  transform: scale(1.05);
+}
+
+.zen-col-grid .card > .card__content {
+  padding: 1.8rem 2rem 2rem !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.zen-col-grid .card > .card__content .card__information {
+  padding: 0 0 1.4rem !important;
+}
+
+.zen-col-grid .card__heading {
+  font-family: var(--font-heading-family);
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #1c2430;
+  margin-bottom: 0.6rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+
+.zen-col-grid .card__heading a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.25s ease;
+}
+
+.zen-col-grid .card-wrapper:hover .card__heading a {
+  color: var(--zcg-accent);
+  text-decoration: none;
+}
+
+.zen-col-grid .price {
+  font-family: var(--font-body-family);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--zcg-accent);
+  letter-spacing: 0.02em;
+}
+
+.zen-col-grid .quick-add,
+.zen-col-grid .quick-add product-form,
+.zen-col-grid .quick-add form {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.zen-col-grid .quick-add__submit.button {
+  min-height: 4.4rem;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  border-radius: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background-color: var(--zcg-accent);
+  color: #ffffff;
+  border: none !important;
+}
+
+.zen-col-grid .quick-add__submit.button::before,
+.zen-col-grid .quick-add__submit.button::after {
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Pagination */
+.zen-col-grid .pagination__item--current::after {
+  background-color: var(--zcg-accent);
+}
+
+.zen-col-grid .pagination__item:hover {
+  color: var(--zcg-accent);
+}
+
+@media screen and (max-width: 749px) {
+  .zen-col-grid .card > .card__content {
+    padding: 1.5rem 1.6rem 1.6rem !important;
+  }
+
+  .zen-col-grid .card__heading {
+    font-size: 1.7rem;
+  }
+}

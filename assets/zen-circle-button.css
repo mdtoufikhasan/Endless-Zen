@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Endless Zen — Cursor-Following Circular Reveal Hover Effect (All Buttons)
+   ========================================================================== */
+
+.q-circle-btn:not(.visually-hidden):not(.skip-to-content-link) {
+  --q-hover-bg: var(--zen-btn-hover-bg, #bad9ee);
+  --q-hover-color: var(--zen-btn-hover-text, #121212);
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.q-btn-overlay {
+  position: absolute;
+  inset: -1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: inherit;
+  clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+  transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: var(--q-hover-bg);
+  color: var(--q-hover-color);
+  will-change: clip-path;
+}
+
+.q-circle-btn:not(:disabled):not([aria-disabled='true']):hover .q-btn-overlay,
+.q-circle-btn:not(:disabled):not([aria-disabled='true']):focus-visible .q-btn-overlay {
+  clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+}
+
+.q-circle-btn:not(:disabled):not([aria-disabled='true']):hover {
+  transform: translateY(-3px);
+  border-color: transparent !important;
+  outline: none;
+}
+
+.q-circle-btn:not(.button--secondary)::before,
+.q-circle-btn:not(.button--secondary)::after,
+.q-circle-btn:not(.button--secondary):hover::before,
+.q-circle-btn:not(.button--secondary):hover::after {
+  box-shadow: none !important;
+  border: none !important;
+}
+
+/* Hide overlay while Dawn's add-to-cart loading spinner is active */
+.q-circle-btn.loading .q-btn-overlay {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .q-circle-btn,
+  .q-btn-overlay {
+    transition: none !important;
+  }
+
+  .q-circle-btn:not(:disabled):not([aria-disabled='true']):hover {
+    transform: none;
+  }
+}

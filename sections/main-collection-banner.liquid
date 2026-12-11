@@ -1,0 +1,161 @@
+{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+{{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
+{{ 'section-collection-zen.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  @media screen and (max-width: 749px) {
+    .collection-hero--with-image .collection-hero__inner {
+      padding-bottom: calc({{ settings.media_shadow_vertical_offset | at_least: 0 }}px + 2rem);
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign zcol_bg = section.settings.bg_color | default: '#FAF7F9'
+  assign zcol_text = section.settings.text_color | default: '#1C2430'
+  assign zcol_accent = section.settings.accent_color | default: '#B43372'
+  assign zcol_secondary = section.settings.secondary_color | default: '#BAD9EE'
+-%}
+<div
+  class="collection-hero collection-hero--zen{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient"
+  style="
+    --zcol-bg: {{ zcol_bg }};
+    --zcol-text: {{ zcol_text }};
+    --zcol-muted: rgba({{ zcol_text | color_extract: 'red' }}, {{ zcol_text | color_extract: 'green' }}, {{ zcol_text | color_extract: 'blue' }}, 0.7);
+    --zcol-accent: {{ zcol_accent }};
+    --zcol-accent-rgb: {{ zcol_accent | color_extract: 'red' }}, {{ zcol_accent | color_extract: 'green' }}, {{ zcol_accent | color_extract: 'blue' }};
+    --zcol-secondary: {{ zcol_secondary }};
+    --zcol-secondary-rgb: {{ zcol_secondary | color_extract: 'red' }}, {{ zcol_secondary | color_extract: 'green' }}, {{ zcol_secondary | color_extract: 'blue' }};
+  "
+>
+  <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+    <div class="collection-hero__text-wrapper">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="zen-col-hero__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="collection-hero__title">
+        <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
+        {{- collection.title | escape -}}
+      </h1>
+
+      {%- if section.settings.show_collection_description -%}
+        {%- if collection.description != blank -%}
+          <div class="collection-hero__description rte">{{ collection.description }}</div>
+        {%- elsif section.settings.default_description != blank -%}
+          <div class="collection-hero__description rte"><p>{{ section.settings.default_description | escape }}</p></div>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if section.settings.show_product_count -%}
+        <span class="zen-col-hero__count">
+          {{ collection.products_count }} {{ section.settings.count_label | default: 'Botanical Rituals' | escape }}
+        </span>
+      {%- endif -%}
+    </div>
+
+    {%- if section.settings.show_collection_image and collection.image -%}
+      <div class="collection-hero__image-container media gradient">
+        <img
+          srcset="
+            {%- if collection.image.width >= 165 -%}{{ collection.image | image_url: width: 165 }} 165w,{%- endif -%}
+            {%- if collection.image.width >= 360 -%}{{ collection.image | image_url: width: 360 }} 360w,{%- endif -%}
+            {%- if collection.image.width >= 535 -%}{{ collection.image | image_url: width: 535 }} 535w,{%- endif -%}
+            {%- if collection.image.width >= 750 -%}{{ collection.image | image_url: width: 750 }} 750w,{%- endif -%}
+            {%- if collection.image.width >= 1070 -%}{{ collection.image | image_url: width: 1070 }} 1070w,{%- endif -%}
+            {%- if collection.image.width >= 1500 -%}{{ collection.image | image_url: width: 1500 }} 1500w,{%- endif -%}
+            {{ collection.image | image_url }} {{ collection.image.width }}w
+          "
+          src="{{ collection.image | image_url: width: 750 }}"
+          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
+          alt="{{ collection.image.alt | escape }}"
+          width="{{ collection.image.width }}"
+          height="{{ collection.image.height }}"
+        >
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main-collection-banner.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:sections.main-collection-banner.settings.paragraph.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_description",
+      "default": true,
+      "label": "t:sections.main-collection-banner.settings.show_collection_description.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_collection_image",
+      "default": false,
+      "label": "t:sections.main-collection-banner.settings.show_collection_image.label"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.colors.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Endless Zen Banner Style"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Endless Zen Collection",
+      "label": "Eyebrow label"
+    },
+    {
+      "type": "text",
+      "id": "default_description",
+      "default": "Small-batch botanical massage oils, rejuvenating pain balms, and handcrafted turmeric soaps made for everyday calm.",
+      "label": "Fallback description",
+      "info": "Shown when a collection has no description set in Shopify Admin."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_count",
+      "default": false,
+      "label": "Show product count badge"
+    },
+    {
+      "type": "text",
+      "id": "count_label",
+      "default": "Botanical Rituals",
+      "label": "Product count suffix"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "default": "#FAF7F9",
+      "label": "Banner background color"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "default": "#1C2430",
+      "label": "Text color"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "default": "#B43372",
+      "label": "Primary brand accent color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "default": "#BAD9EE",
+      "label": "Secondary accent & glow color"
+    }
+  ]
+}
+{% endschema %}

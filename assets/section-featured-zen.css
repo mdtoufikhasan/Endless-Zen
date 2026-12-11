@@ -1,0 +1,461 @@
+/* ==========================================================================
+   Endless Zen — 1520px Luxury Featured Products Section
+   ========================================================================== */
+
+.collection--zen {
+  --zen-fc-max-width: 1520px;
+  --zen-fc-accent: #b43372;
+  --zen-fc-accent-rgb: 180, 51, 114;
+  --zen-fc-secondary: #bad9ee;
+  --zen-fc-secondary-rgb: 186, 217, 238;
+  --zen-fc-card-radius: 0px;
+}
+
+.collection--zen:not(.collection--full-width) .page-width,
+.collection--zen:not(.collection--full-width) .page-width-desktop {
+  max-width: var(--zen-fc-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media screen and (min-width: 990px) {
+  .collection--zen:not(.collection--full-width) .page-width,
+  .collection--zen:not(.collection--full-width) .page-width-desktop {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* ==========================================================================
+   Editorial Section Header
+   ========================================================================== */
+.collection--zen .collection__title {
+  margin-bottom: 4.4rem;
+}
+
+.collection--zen.collection--align-center .collection__title {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.zen-fc__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-body-family);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--zen-fc-accent);
+  margin: 0 0 1rem;
+}
+
+.zen-fc__eyebrow::before,
+.collection--align-center .zen-fc__eyebrow::after {
+  content: '';
+  width: 2.6rem;
+  height: 1px;
+  background-color: var(--zen-fc-accent);
+  opacity: 0.65;
+}
+
+.collection--zen .collection__title .title {
+  font-family: var(--font-heading-family);
+  font-size: clamp(3rem, 3.6vw, 4.4rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #1c2430;
+  margin: 0;
+}
+
+.collection--zen .collection__description {
+  font-size: 1.55rem;
+  line-height: 1.65;
+  color: rgba(28, 36, 48, 0.68);
+  max-width: 56rem;
+  margin-top: 1.2rem;
+}
+
+.collection--zen .collection__description p {
+  margin: 0;
+}
+
+/* ==========================================================================
+   Spacious Equal-Height Product Grid & Carousel Slides
+   ========================================================================== */
+.collection--zen .product-grid {
+  --grid-desktop-horizontal-spacing: 2.4rem;
+  --grid-desktop-vertical-spacing: 3.2rem;
+  --grid-mobile-horizontal-spacing: 1.4rem;
+  --grid-mobile-vertical-spacing: 2rem;
+  align-items: stretch;
+}
+
+.collection--zen .product-grid .grid__item {
+  display: flex;
+  flex-direction: column;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+@media screen and (min-width: 990px) {
+  .collection--zen .slider--desktop.grid--3-col-desktop .slider__slide {
+    flex: 0 0 calc((100% - 2 * var(--grid-desktop-horizontal-spacing)) / 3) !important;
+    width: calc((100% - 2 * var(--grid-desktop-horizontal-spacing)) / 3) !important;
+    max-width: calc((100% - 2 * var(--grid-desktop-horizontal-spacing)) / 3) !important;
+  }
+
+  .collection--zen .slider--desktop.grid--4-col-desktop .slider__slide {
+    flex: 0 0 calc((100% - 3 * var(--grid-desktop-horizontal-spacing)) / 4) !important;
+    width: calc((100% - 3 * var(--grid-desktop-horizontal-spacing)) / 4) !important;
+    max-width: calc((100% - 3 * var(--grid-desktop-horizontal-spacing)) / 4) !important;
+  }
+
+  .collection--zen .slider--desktop.grid--5-col-desktop .slider__slide {
+    flex: 0 0 calc((100% - 4 * var(--grid-desktop-horizontal-spacing)) / 5) !important;
+    width: calc((100% - 4 * var(--grid-desktop-horizontal-spacing)) / 5) !important;
+    max-width: calc((100% - 4 * var(--grid-desktop-horizontal-spacing)) / 5) !important;
+  }
+}
+
+/* ==========================================================================
+   Luxury Equal-Height & Equal-Width Product Cards
+   ========================================================================== */
+.collection--zen .card-wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.collection--zen .card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  background-color: #ffffff;
+  border: 1px solid rgba(var(--zen-fc-secondary-rgb), 0.65);
+  border-radius: var(--zen-fc-card-radius);
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.collection--zen .card-wrapper:hover .card {
+  transform: translateY(-5px);
+  border-color: rgba(var(--zen-fc-accent-rgb), 0.32);
+  box-shadow: 0 18px 40px -18px rgba(28, 36, 48, 0.14),
+    0 4px 12px -4px rgba(var(--zen-fc-accent-rgb), 0.08);
+}
+
+.collection--zen .card__inner {
+  position: relative;
+  width: 100% !important;
+  aspect-ratio: 4 / 5;
+  flex: 0 0 auto;
+  border-radius: 0;
+  background-color: #faf7f9;
+  overflow: hidden;
+}
+
+.collection--zen .card__inner::before {
+  display: none !important;
+}
+
+.collection--zen .card__media {
+  position: absolute !important;
+  inset: 0;
+  margin: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.collection--zen .card__media .media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.collection--zen .card__media .media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.collection--zen .card-wrapper:hover .card__media .media img {
+  transform: scale(1.05);
+}
+
+/* Badges (Sale / Sold Out) */
+.collection--zen .card__badge .badge {
+  border-radius: 9999px;
+  padding: 0.45rem 1.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: none;
+}
+
+/* Card Content Area */
+.collection--zen .card > .card__content {
+  padding: 1.8rem 2rem 2rem !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.collection--zen .card > .card__content .card__information {
+  padding: 0 0 1.4rem !important;
+}
+
+.collection--zen .card__heading {
+  font-family: var(--font-heading-family);
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #1c2430;
+  margin-bottom: 0.6rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+
+.collection--zen .card__heading a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.25s ease;
+}
+
+.collection--zen .card-wrapper:hover .card__heading a {
+  color: var(--zen-fc-accent);
+  text-decoration: none;
+}
+
+/* Price Styling */
+.collection--zen .price {
+  font-family: var(--font-body-family);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--zen-fc-accent);
+  letter-spacing: 0.02em;
+}
+
+.collection--zen .price--on-sale .price-item--regular {
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: rgba(28, 36, 48, 0.45);
+}
+
+/* Quick Add Button inside Card */
+.collection--zen .quick-add,
+.collection--zen .quick-add product-form,
+.collection--zen .quick-add form {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.collection--zen .quick-add__submit.button {
+  min-height: 4.4rem;
+  min-width: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  border-radius: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background-color: var(--zen-fc-accent);
+  color: #ffffff;
+  border: none !important;
+}
+
+.collection--zen .quick-add__submit.button::before,
+.collection--zen .quick-add__submit.button::after {
+  border-radius: 0;
+  box-shadow: none !important;
+}
+
+/* ==========================================================================
+   Luxury Carousel (Slider) Track & Controls inside 1520px
+   ========================================================================== */
+.collection--zen slider-component.slider-component-desktop {
+  max-width: var(--zen-fc-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media screen and (min-width: 990px) {
+  .collection--zen slider-component.slider-component-desktop {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+
+  .collection--zen .slider--desktop {
+    --desktop-margin-left-first-item: 0px;
+    scroll-padding-left: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    column-gap: var(--grid-desktop-horizontal-spacing) !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+  }
+
+  .collection--zen .slider--desktop::after {
+    display: none !important;
+  }
+
+  .collection--zen .slider--desktop .slider__slide:first-child {
+    margin-left: 0 !important;
+    scroll-margin-left: 0 !important;
+  }
+}
+
+.collection--zen .slider {
+  padding-top: 0.8rem;
+  padding-bottom: 1.6rem;
+  scroll-behavior: smooth;
+}
+
+.collection--zen .slider-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.4rem;
+  margin-top: 1.6rem;
+}
+
+.collection--zen .slider-button {
+  width: 4.2rem;
+  height: 4.2rem;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  border: 1px solid rgba(var(--zen-fc-secondary-rgb), 0.95);
+  color: #1c2430;
+  transition: background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.collection--zen .slider-button:not([disabled]):hover {
+  background-color: var(--zen-fc-accent);
+  border-color: var(--zen-fc-accent);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+.collection--zen .slider-button[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.collection--zen .slider-counter {
+  font-family: var(--font-body-family);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: rgba(28, 36, 48, 0.72);
+  min-width: 5.4rem;
+}
+
+/* View All Button */
+.collection--zen .collection__view-all {
+  margin-top: 4.4rem;
+}
+
+.collection--zen .collection__view-all .button {
+  min-height: 5rem;
+  padding: 0 3.4rem;
+  border-radius: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.collection--zen .collection__view-all .button::before,
+.collection--zen .collection__view-all .button::after {
+  border-radius: 0;
+}
+
+/* Mobile Polish */
+@media screen and (max-width: 989px) {
+  .collection--zen .collection__title {
+    margin-bottom: 2.8rem;
+  }
+
+  .collection--zen .slider--tablet {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    scroll-padding-left: 0 !important;
+    column-gap: 0 !important;
+    gap: 0 !important;
+  }
+
+  .collection--zen .slider--tablet::after {
+    display: none !important;
+  }
+
+  .collection--zen .slider--tablet.grid--peek.grid--1-col-tablet-down .grid__item,
+  .collection--zen .slider--tablet.grid--1-col-tablet-down .slider__slide {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding-left: 2rem !important;
+    padding-right: 2rem !important;
+    box-sizing: border-box !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    scroll-snap-align: start !important;
+  }
+
+  .collection--zen .card > .card__content {
+    padding: 1.6rem 1.8rem 1.8rem !important;
+  }
+
+  .collection--zen .card > .card__content .card__information {
+    padding: 0 0 1.2rem !important;
+  }
+
+  .collection--zen .card__heading {
+    font-size: 1.8rem;
+    min-height: 2.6em;
+  }
+
+  .collection--zen .price {
+    font-size: 1.45rem;
+  }
+
+  .collection--zen .quick-add__submit.button {
+    min-width: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 1.6rem !important;
+    min-height: 4.4rem;
+    font-size: 1.25rem;
+    letter-spacing: 0.08em;
+  }
+}

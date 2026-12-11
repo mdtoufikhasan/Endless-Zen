@@ -1,0 +1,431 @@
+/* ==========================================================================
+   Endless Zen — Unique Luxury Search Overlay & 1520px Search Results Page
+   ========================================================================== */
+
+/* 1. UNIQUE FROSTED EDITORIAL HEADER SEARCH OVERLAY */
+.header__search .search-modal {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  height: auto !important;
+  min-height: 24rem !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  background-image: radial-gradient(
+    ellipse 70% 100% at 50% 0%,
+    rgba(186, 217, 238, 0.28),
+    transparent 75%
+  ) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(186, 217, 238, 0.75) !important;
+  box-shadow: 0 24px 60px -20px rgba(28, 36, 48, 0.18);
+  z-index: 20;
+}
+
+.header__search .search-modal__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  max-width: 92rem;
+  margin: 0 auto;
+  padding: 4.8rem 2.4rem 4.2rem !important;
+  height: auto !important;
+}
+
+.zen-search__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-family: var(--font-body-family);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b43372;
+  margin: 0 0 1.8rem;
+}
+
+.zen-search__eyebrow::before,
+.zen-search__eyebrow::after {
+  content: '';
+  width: 2.2rem;
+  height: 1px;
+  background-color: #b43372;
+  opacity: 0.6;
+}
+
+.header__search .search-modal__form {
+  width: 100%;
+  max-width: 72rem !important;
+}
+
+/* Borderless Minimalist Underline Search Input (Zero Heavy Black Box) */
+.header__search .search-modal__form .field,
+.template-search__search .field {
+  position: relative;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.header__search .search-modal__form .field::before,
+.header__search .search-modal__form .field::after,
+.template-search__search .field::before,
+.template-search__search .field::after {
+  display: none !important;
+  box-shadow: none !important;
+}
+
+.header__search .search-modal__form .search__input.field__input,
+.template-search__search .search__input.field__input {
+  width: 100%;
+  height: 5.4rem !important;
+  padding: 1rem 8.8rem 1rem 0 !important;
+  font-family: var(--font-heading-family);
+  font-size: 2.2rem !important;
+  color: #1c2430 !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid rgba(28, 36, 48, 0.2) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+  transition: border-color 0.25s ease;
+}
+
+.header__search .search-modal__form .search__input.field__input:focus,
+.template-search__search .search__input.field__input:focus {
+  border-bottom-color: #b43372 !important;
+  box-shadow: none !important;
+}
+
+.header__search .search-modal__form .field__label,
+.template-search__search .field__label {
+  display: none !important;
+}
+
+.header__search .search-modal__form .search__input.field__input::placeholder,
+.template-search__search .search__input.field__input::placeholder {
+  color: rgba(28, 36, 48, 0.42);
+  opacity: 1 !important;
+  font-style: italic;
+}
+
+.header__search .search-modal__form .search__button.field__button,
+.template-search__search .search__button.field__button {
+  color: #b43372 !important;
+  right: 0;
+  height: 5.4rem;
+  width: 4.4rem;
+}
+
+.header__search .search-modal__form .reset__button.field__button,
+.template-search__search .reset__button.field__button {
+  right: 4.4rem;
+  height: 5.4rem;
+  color: rgba(28, 36, 48, 0.5);
+}
+
+.header__search .search-modal__form .reset__button.field__button::after,
+.template-search__search .reset__button.field__button::after {
+  display: none !important;
+}
+
+/* Circular Close Button in Top Right of Search Drawer */
+.header__search .search-modal__close-button {
+  position: absolute !important;
+  top: 2rem;
+  right: 2.4rem;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  background-color: rgba(186, 217, 238, 0.28);
+  color: #1c2430;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.header__search .search-modal__close-button:hover {
+  background-color: #b43372;
+  color: #ffffff;
+  transform: rotate(90deg);
+}
+
+/* Popular Quick-Search Pills */
+.zen-search__popular {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem 1rem;
+  margin-top: 2.2rem;
+}
+
+.zen-search__popular-label {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(28, 36, 48, 0.55);
+  margin-right: 0.4rem;
+}
+
+.zen-search__pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.55rem 1.4rem;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #1c2430;
+  background-color: #faf7f9;
+  border: 1px solid rgba(186, 217, 238, 0.85);
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.zen-search__pill:hover {
+  background-color: #b43372;
+  border-color: #b43372;
+  color: #ffffff;
+}
+
+/* Predictive Search Live Results Styling */
+.predictive-search--header {
+  border: 1px solid rgba(186, 217, 238, 0.85) !important;
+  border-top: 2px solid #b43372 !important;
+  box-shadow: 0 24px 50px -20px rgba(28, 36, 48, 0.2) !important;
+  margin-top: 1.2rem;
+}
+
+.predictive-search__item:hover {
+  background-color: #faf7f9 !important;
+}
+
+.predictive-search__item-heading {
+  font-family: var(--font-heading-family);
+  font-size: 1.65rem;
+  color: #1c2430;
+}
+
+.predictive-search__item:hover .predictive-search__item-heading {
+  color: #b43372;
+}
+
+/* ==========================================================================
+   2. 1520px LUXURY SEARCH RESULTS PAGE (/search)
+   ========================================================================== */
+.template-search__header {
+  max-width: 100% !important;
+  width: 100%;
+  margin: 0 0 4.4rem !important;
+  padding: 6.4rem 2rem 5.2rem !important;
+  background-color: #faf7f9;
+  background-image: radial-gradient(
+    ellipse 70% 80% at 50% 0%,
+    rgba(186, 217, 238, 0.34),
+    transparent 72%
+  );
+  border-bottom: 1px solid rgba(186, 217, 238, 0.65);
+}
+
+.template-search__header h1 {
+  font-family: var(--font-heading-family);
+  font-size: clamp(3.2rem, 4vw, 4.8rem);
+  font-weight: 500;
+  color: #1c2430;
+  margin: 0 0 2.4rem !important;
+}
+
+.template-search__search {
+  max-width: 64rem !important;
+  margin: 0 auto !important;
+}
+
+.template-search .page-width {
+  max-width: 1520px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+@media screen and (min-width: 990px) {
+  .template-search .page-width {
+    padding-left: 4rem;
+    padding-right: 4rem;
+  }
+}
+
+/* Search Page Borderless Single-Row Filter & Sort Bar */
+.template-search .facets-wrapper {
+  margin-bottom: 3rem;
+}
+
+.template-search .facets__form {
+  display: grid !important;
+  grid-template-columns: 1fr max-content max-content !important;
+  align-items: center !important;
+  gap: 0 3.2rem !important;
+  padding: 0.8rem 0;
+  margin-bottom: 0 !important;
+}
+
+.template-search .facets__form .active-facets-desktop {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+.template-search .facets__wrapper {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center !important;
+  gap: 0.4rem 2rem;
+  margin: 0 !important;
+}
+
+.template-search .facet-filters {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.template-search .product-count {
+  grid-column: 3;
+  grid-row: 1;
+  display: flex;
+  align-items: center !important;
+  align-self: center !important;
+  margin: 0 !important;
+}
+
+.template-search .facets__heading,
+.template-search .facet-filters__label,
+.template-search .product-count__text {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.2 !important;
+}
+
+.template-search .facets__heading,
+.template-search .facet-filters__label {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1c2430;
+}
+
+/* Search Results Equal-Height 4:5 Sharp-Corner Luxury Cards */
+.template-search__results .product-grid {
+  --grid-desktop-horizontal-spacing: 2.6rem;
+  --grid-desktop-vertical-spacing: 3.4rem;
+  align-items: stretch;
+}
+
+.template-search__results .grid__item {
+  display: flex;
+  flex-direction: column;
+}
+
+.template-search__results .card-wrapper,
+.template-search__results .card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+}
+
+.template-search__results .card {
+  background-color: #ffffff;
+  border: 1px solid rgba(186, 217, 238, 0.65);
+  border-radius: 0;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.template-search__results .card-wrapper:hover .card {
+  transform: translateY(-5px);
+  border-color: rgba(180, 51, 114, 0.32);
+  box-shadow: 0 18px 40px -18px rgba(28, 36, 48, 0.14);
+}
+
+.template-search__results .card__inner {
+  position: relative;
+  width: 100% !important;
+  aspect-ratio: 4 / 5;
+  flex: 0 0 auto;
+  background-color: #faf7f9;
+  overflow: hidden;
+}
+
+.template-search__results .card__inner::before {
+  display: none !important;
+}
+
+.template-search__results .card__media,
+.template-search__results .card__media .media {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0;
+}
+
+.template-search__results .card__media .media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.template-search__results .card-wrapper:hover .card__media .media img {
+  transform: scale(1.05);
+}
+
+.template-search__results .card > .card__content {
+  padding: 1.8rem 2rem 2rem !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1 1 auto;
+}
+
+.template-search__results .card__heading {
+  font-family: var(--font-heading-family);
+  font-size: 1.85rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: #1c2430;
+  margin-bottom: 0.6rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+
+.template-search__results .card__heading a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.template-search__results .card-wrapper:hover .card__heading a {
+  color: #b43372;
+  text-decoration: none;
+}
+
+.template-search__results .price {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #b43372;
+}

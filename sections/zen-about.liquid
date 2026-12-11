@@ -1,0 +1,240 @@
+{{ 'section-zen-about.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign za_bg = section.settings.bg_color | default: '#FFFFFF'
+  assign za_tint = section.settings.tint_color | default: '#FAF7F9'
+  assign za_text = section.settings.text_color | default: '#1C2430'
+  assign za_accent = section.settings.accent_color | default: '#B43372'
+  assign za_secondary = section.settings.secondary_color | default: '#BAD9EE'
+-%}
+
+<section
+  class="zen-about"
+  style="
+    --za-max-width: {{ section.settings.container_max_width | default: 1520 }}px;
+    --za-bg: {{ za_bg }};
+    --za-tint: {{ za_tint }};
+    --za-text: {{ za_text }};
+    --za-muted: rgba({{ za_text | color_extract: 'red' }}, {{ za_text | color_extract: 'green' }}, {{ za_text | color_extract: 'blue' }}, 0.72);
+    --za-accent: {{ za_accent }};
+    --za-accent-rgb: {{ za_accent | color_extract: 'red' }}, {{ za_accent | color_extract: 'green' }}, {{ za_accent | color_extract: 'blue' }};
+    --za-secondary: {{ za_secondary }};
+    --za-secondary-rgb: {{ za_secondary | color_extract: 'red' }}, {{ za_secondary | color_extract: 'green' }}, {{ za_secondary | color_extract: 'blue' }};
+  "
+>
+  <div class="zen-about__hero">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="zen-about__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+    {%- endif -%}
+    {%- if section.settings.heading != blank or section.settings.heading_highlight != blank -%}
+      <h1 class="zen-about__heading">
+        {{ section.settings.heading | escape }}
+        {%- if section.settings.heading_highlight != blank -%}
+          <span class="zen-about__heading-accent">{{ section.settings.heading_highlight | escape }}</span>
+        {%- endif -%}
+      </h1>
+    {%- endif -%}
+    {%- if section.settings.subtext != blank -%}
+      <p class="zen-about__subtext">{{ section.settings.subtext | escape }}</p>
+    {%- endif -%}
+  </div>
+
+  {%- if section.blocks.size > 0 -%}
+    <div class="zen-about__pillars-wrap">
+      <div class="zen-about__pillars">
+        {%- for block in section.blocks -%}
+          <div class="zen-about__pillar" {{ block.shopify_attributes }}>
+            <span class="zen-about__pillar-num">0{{ forloop.index }}</span>
+            {%- if block.settings.title != blank -%}
+              <h2 class="zen-about__pillar-title">{{ block.settings.title | escape }}</h2>
+            {%- endif -%}
+            {%- if block.settings.description != blank -%}
+              <div class="zen-about__pillar-text rte">{{ block.settings.description }}</div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if section.settings.manifesto_quote != blank -%}
+    <div class="zen-about__manifesto">
+      <div class="zen-about__manifesto-inner">
+        {%- if section.settings.manifesto_label != blank -%}
+          <p class="zen-about__manifesto-label">{{ section.settings.manifesto_label | escape }}</p>
+        {%- endif -%}
+        <blockquote class="zen-about__manifesto-quote">&ldquo;{{ section.settings.manifesto_quote | escape }}&rdquo;</blockquote>
+        {%- if section.settings.cta_label != blank -%}
+          <a
+            href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}"
+            class="zen-about__manifesto-cta button"
+          >
+            {{ section.settings.cta_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Zen About",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero Header"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "default": "Our Story · Endless Zen",
+      "label": "Eyebrow label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Rooted in Pure Botanicals,",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "default": "Crafted for Everyday Calm",
+      "label": "Highlighted heading line"
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "default": "Endless Zen was born from a simple belief: soothing relief for your body, skin, and mind should come straight from nature — never harsh chemicals.",
+      "label": "Subheading"
+    },
+    {
+      "type": "header",
+      "content": "Brand Manifesto Banner"
+    },
+    {
+      "type": "text",
+      "id": "manifesto_label",
+      "default": "The Endless Zen Promise",
+      "label": "Manifesto label"
+    },
+    {
+      "type": "text",
+      "id": "manifesto_quote",
+      "default": "True wellness begins when nature's purest ingredients meet daily stillness.",
+      "label": "Manifesto quote"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "default": "Explore Our Botanicals",
+      "label": "Button label",
+      "info": "Leave blank to hide button."
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Layout & Brand Colors"
+    },
+    {
+      "type": "range",
+      "id": "container_max_width",
+      "min": 1120,
+      "max": 1600,
+      "step": 20,
+      "unit": "px",
+      "label": "Container max width",
+      "default": 1520
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "default": "#FFFFFF",
+      "label": "Background color"
+    },
+    {
+      "type": "color",
+      "id": "tint_color",
+      "default": "#FAF7F9",
+      "label": "Header tint background"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "default": "#1C2430",
+      "label": "Text color"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "default": "#B43372",
+      "label": "Primary brand accent color"
+    },
+    {
+      "type": "color",
+      "id": "secondary_color",
+      "default": "#BAD9EE",
+      "label": "Secondary accent & glow color"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Philosophy pillar",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "default": "100% Pure Botanicals",
+          "label": "Pillar title"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "default": "<p>We source clean, plant-powered oils, organic turmeric, and nourishing herbal butters free from parabens, sulfates, and synthetic fillers.</p>",
+          "label": "Pillar description"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Zen About",
+      "blocks": [
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "100% Pure Botanicals",
+            "description": "<p>We source clean, plant-powered oils, organic turmeric, and nourishing herbal butters free from parabens, sulfates, and synthetic fillers.</p>"
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "Small-Batch Craftsmanship",
+            "description": "<p>Every jar of Rejuvenating Pain Balm, bottle of EZ Massage Oil, and bar of Turmeric Soap is mindfully crafted in small batches for peak freshness.</p>"
+          }
+        },
+        {
+          "type": "pillar",
+          "settings": {
+            "title": "Mindful Everyday Relief",
+            "description": "<p>Designed to turn ordinary self-care into a restorative ritual — soothing tired muscles, calming tension, and bringing stillness to your day.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

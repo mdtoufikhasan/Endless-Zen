@@ -1,0 +1,223 @@
+/* ==========================================================================
+   Endless Zen — Happy Customers Infinite Marquee Review Section
+   ========================================================================== */
+
+.zen-reviews {
+  --zr-bg: #ffffff;
+  --zr-card-bg: #fdf1f7;
+  --zr-text: #1c2430;
+  --zr-body: rgba(28, 36, 48, 0.78);
+  --zr-accent: #b43372;
+  --zr-accent-rgb: 180, 51, 114;
+  --zr-card-radius: 12px;
+  --zr-speed: 44s;
+
+  position: relative;
+  background-color: var(--zr-bg);
+  color: var(--zr-text);
+  overflow: hidden;
+}
+
+/* Header */
+.zen-reviews__header {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 2rem;
+  margin-bottom: 4.4rem;
+}
+
+.zen-reviews__eyebrow {
+  font-family: var(--font-body-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--zr-accent);
+  margin: 0 0 1rem;
+}
+
+.zen-reviews__heading {
+  font-family: var(--font-heading-family);
+  font-size: clamp(3.2rem, 3.8vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--zr-text);
+  margin: 0;
+}
+
+/* Infinite Horizontal Marquee Viewport with Soft Left & Right Fade Edges */
+.zen-reviews__marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 8%,
+    #000000 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000000 8%,
+    #000000 92%,
+    transparent 100%
+  );
+}
+
+.zen-reviews__track {
+  display: flex;
+  align-items: stretch;
+  width: max-content;
+  gap: 2.2rem;
+  padding: 0.8rem 0 1.4rem;
+  animation: zenReviewsScroll var(--zr-speed) linear infinite;
+  will-change: transform;
+}
+
+.zen-reviews__marquee--pause:hover .zen-reviews__track {
+  animation-play-state: paused;
+}
+
+@keyframes zenReviewsScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Soft Blush Review Card (Matches Reference Layout) */
+.zen-reviews__card {
+  flex: 0 0 38rem;
+  width: 38rem;
+  min-height: 31rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--zr-card-bg);
+  border: 1px solid rgba(var(--zr-accent-rgb), 0.14);
+  border-radius: var(--zr-card-radius);
+  padding: 3rem 2.8rem 2.4rem;
+  box-sizing: border-box;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.zen-reviews__card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(var(--zr-accent-rgb), 0.3);
+  box-shadow: 0 14px 32px -18px rgba(var(--zr-accent-rgb), 0.22);
+}
+
+.zen-reviews__quote-icon {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--zr-accent);
+  margin-bottom: 1rem;
+  user-select: none;
+}
+
+.zen-reviews__quote {
+  font-family: var(--font-body-family);
+  font-size: 1.45rem;
+  line-height: 1.75;
+  color: var(--zr-body);
+  margin: 0 0 2.6rem;
+  flex: 1 1 auto;
+}
+
+.zen-reviews__quote p {
+  margin: 0;
+}
+
+.zen-reviews__card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  padding-top: 1.8rem;
+  border-top: 1px solid rgba(var(--zr-accent-rgb), 0.12);
+}
+
+.zen-reviews__author {
+  font-family: var(--font-body-family);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--zr-text);
+}
+
+.zen-reviews__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--zr-accent);
+  flex-shrink: 0;
+}
+
+.zen-reviews__stars svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: currentColor;
+}
+
+/* Mobile Responsive */
+@media screen and (max-width: 749px) {
+  .zen-reviews__header {
+    margin-bottom: 3rem;
+  }
+
+  .zen-reviews__marquee {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000000 4%,
+      #000000 96%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000000 4%,
+      #000000 96%,
+      transparent 100%
+    );
+  }
+
+  .zen-reviews__track {
+    gap: 1.6rem;
+  }
+
+  .zen-reviews__card {
+    flex: 0 0 30rem;
+    width: 30rem;
+    min-height: 27rem;
+    padding: 2.4rem 2.2rem 2rem;
+  }
+
+  .zen-reviews__quote {
+    font-size: 1.35rem;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .zen-reviews__track {
+    animation: none;
+    overflow-x: auto;
+    width: 100%;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}

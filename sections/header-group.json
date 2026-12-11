@@ -1,0 +1,61 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_position": "middle-center",
+        "header_logo_width": 76,
+        "header_logo_width_mobile": 64,
+        "mobile_logo_position": "center",
+        "menu": "main-menu",
+        "menu_type_desktop": "dropdown",
+        "sticky_header_type": "always",
+        "show_line_separator": false,
+        "full_width_layout": true,
+        "header_style": "full-width",
+        "enable_glassmorphism": true,
+        "glass_opacity": 88,
+        "glass_blur": 18,
+        "border_radius": 16,
+        "enable_scroll_shadow": true,
+        "transparent_on_home": true,
+        "transparent_text_color": "#1C2430",
+        "use_brand_colors": false,
+        "brand_accent_color": "#B43372",
+        "brand_accent_text_color": "#FFFFFF",
+        "brand_secondary_color": "#BAD9EE",
+        "hover_pill_opacity": 36,
+        "nav_hover_style": "underline",
+        "nav_font_size": 14,
+        "nav_letter_spacing": 4,
+        "nav_uppercase": false,
+        "cta_label": "",
+        "cta_link": "",
+        "cta_style": "solid",
+        "cta_radius": 40,
+        "show_cta_arrow": true,
+        "color_scheme": "scheme-1",
+        "menu_color_scheme": "scheme-1",
+        "enable_country_selector": true,
+        "enable_language_selector": true,
+        "margin_bottom": 0,
+        "padding_top": 8,
+        "padding_bottom": 8
+      }
+    }
+  },
+  "order": [
+    "header"
+  ]
+}
